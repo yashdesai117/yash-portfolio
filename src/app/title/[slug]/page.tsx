@@ -181,9 +181,9 @@ export default async function TitleDetailPage({ params }: PageProps) {
                 <p className="text-[13px] text-[#b3b3b3]">
                   {item.period}
                   {item.visibility === "private"
-                    ? "  ·  Private repo (sanitized summary)"
+                    ? "  ·  Private project (sanitized summary)"
                     : item.visibility === "public"
-                      ? "  ·  Public repo"
+                      ? "  ·  Public project"
                       : ""}
                 </p>
                 <p>{item.problem}</p>

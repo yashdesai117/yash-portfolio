@@ -206,6 +206,7 @@ export const PROJECTS: CatalogItem[] = [
     categories: ["Products & Tools", "Brand & Strategy"],
     visibility: "private",
     posterImage: "/images/posters/deckly.jpg",
+    trailerVideoPath: "/video/deckly-trailer.mp4",
     accentHex: "#94A3B8",
     role: "Product Strategist & Builder",
     problem:

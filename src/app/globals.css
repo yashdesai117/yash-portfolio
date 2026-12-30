@@ -1,26 +1,91 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --nf-bg: #141414;
+  --nf-bg-deep: #0b0b0b;
+  --nf-surface: #181818;
+  --nf-surface-hover: #262626;
+  --nf-button-secondary: rgba(109, 109, 110, 0.7);
+  --nf-button-secondary-hover: rgba(109, 109, 110, 0.48);
+  --nf-ink: #ffffff;
+  --nf-ink-secondary: #b3b3b3;
+  --nf-ink-muted: #808080;
+  --nf-red: #e50914;
+  --nf-red-hover: #c11119;
+  --nf-red-pressed: #99161d;
+  --ease-cinema: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--nf-bg);
+  --color-foreground: var(--nf-ink);
+  --font-sans: var(--font-netflix-sans), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display: var(--font-bebas-neue), "Bebas Neue", Impact, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #141414;
+  color: #ffffff;
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #141414;
+  color: #ffffff;
+  overflow-x: hidden;
+}
+
+.font-display-condensed {
+  font-family: var(--font-bebas-neue), "Bebas Neue", Impact, sans-serif;
+  letter-spacing: 0.04em;
+}
+
+/* Hide scrollbars cleanly on horizontal shelves */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #141414;
+}
+::-webkit-scrollbar-thumb {
+  background: #333333;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #4d4d4d;
+}
+
+/* Crisp hardware press feedback (no bouncy springs or glossy shimmers) */
+.nf-press {
+  transition: transform 120ms ease, background-color 150ms ease, color 150ms ease, opacity 150ms ease;
+}
+.nf-press:active {
+  transform: scale(0.97);
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

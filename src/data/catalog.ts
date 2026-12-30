@@ -5,37 +5,37 @@ export const PROJECTS: CatalogItem[] = [
     slug: "unified-kpi-dashboard",
     kind: "project",
     eyebrow: "PROJECT",
-    title: "Unified KPI Dashboard",
+    title: "Unified KPI & P&L Dashboard",
     organization: "ShopDeck",
     period: "2026",
     shortSummary:
-      "Floor-wide KPI & benchmarking engine replacing 15–20 daily Google Sheets across 150 D2C brands.",
+      "Floor-wide KPI, benchmarking & Full-P&L engine replacing 15–20 daily Google Sheets across 150 D2C brands.",
     hoverImpact: "Replaced 15–20 daily Google Sheets",
     categories: ["Dashboards", "Growth & P&L", "AI & SaaS"],
     visibility: "private",
     posterImage: "/images/posters/unified-kpi-dashboard.jpg",
     accentHex: "#10B981",
-    role: "Growth Manager & Solo Builder",
+    role: "Growth Manager & Builder",
     location: "ShopDeck · Internal Tool",
     problem:
-      "Managing 150 D2C brands required juggling 15–20 fragmented daily Google Sheets for P&L, creative fatigue, RTO spikes, and task compliance — slowing decisions and hiding unit-economics leaks.",
+      "Managing 150 D2C brands meant juggling 15–20 fragmented daily Google Sheets for P&L, creative fatigue, RTO spikes, and task compliance, leaving teams to rely on gut feel when choosing between cutting CAC, fixing RTO, or repricing COGS.",
     approach:
-      "Architected a unified Next.js + Supabase telemetry platform with 30+ focused operational modules, automated Apps Script pipelines, vector-based product/category matching (pgvector + Python embeddings), and role-scoped views for growth managers and executives.",
+      "Built a Next.js + Supabase dashboard with 30+ operational views, Apps Script sync, and pgvector + Python category matching. Inside the same system sits the 4-layer Full-P&L engine: an analytical break-even solver, hard code guardrails, a 1,000-iteration Monte Carlo What-If simulator, Hierarchical Empirical Bayes uplift tables, a NumPy visual product-twin engine, and a Day-5 RTO nowcaster.",
     outcome:
-      "Became the single source of truth across the floor, eliminating 15–20 daily sheets, surfacing weekly loss-makers faster, and enabling consistent 3.5–4x weekly ROAS reviews across Rs. 45L/mo spend.",
+      "Replaced 15–20 daily spreadsheets with one source of truth, grounded action recommendations in auditable P&L math, helped turn ~40 D2C brands profitable, and supported consistent 3.5–4x weekly ROAS reviews across Rs. 45L monthly spend.",
     kpis: [
-      { value: "150", label: "D2C Brands", detail: "Tracked on one floor-wide hub" },
-      { value: "~40", label: "Turned Profitable", detail: "Via unit P&L optimization" },
-      { value: "3.5–4x", label: "Weekly ROAS", detail: "Across Rs. 45L/mo ad spend" },
-      { value: "15–20", label: "Sheets Replaced", detail: "Eliminated daily manual ops" },
+      { value: "150", label: "D2C Brands" },
+      { value: "~40", label: "Turned Profitable" },
+      { value: "3.5–4x", label: "Weekly ROAS" },
+      { value: "15–20", label: "Sheets Replaced" },
     ],
     episodes: [
       {
         number: "01",
         title: "Daily P&L & Unit Economics",
         summary:
-          "Automated CM1/CM2 rollups, COGS calculator, and SG/GMV pacing across assigned brand portfolios.",
-        tag: "Core Module",
+          "Automated CM1/CM2 rollups, COGS calculator, and pacing views across assigned brand portfolios.",
+        tag: "Dashboard",
       },
       {
         number: "02",
@@ -48,7 +48,7 @@ export const PROJECTS: CatalogItem[] = [
         number: "03",
         title: "RTO Diagnostics & Loss Audits",
         summary:
-          "Weekly unit-economics root-cause workflows spotting logistics leaks and bucket-health degradation.",
+          "Weekly unit-economics root-cause workflows spotting logistics leaks and bucket-health drops.",
         tag: "Profitability",
       },
       {
@@ -58,76 +58,39 @@ export const PROJECTS: CatalogItem[] = [
           "Live escalation queues, key-account tracking, retention windows, and pod SLA compliance boards.",
         tag: "Leadership",
       },
+      {
+        number: "05",
+        title: "Full-P&L Tree, Guardrails & Monte Carlo",
+        summary:
+          "Analytical break-even solver with hard business-logic guardrails and a 1,000-iteration What-If profit simulator.",
+        tag: "P&L Engine",
+      },
+      {
+        number: "06",
+        title: "Empirical Bayes Uplift & RTO Nowcaster",
+        summary:
+          "Deterministic CRM action normalizer, NumPy visual product-twin matching, and Day-5 RTO risk estimation ranking the Top 3 action packages.",
+        tag: "Forecasting",
+      },
     ],
     architectureFlow: [
       { label: "Data Sources", sublabel: "Ad, P&L & Sheet Feeds" },
-      { label: "Sync & Embeddings", sublabel: "Python · pgvector · Apps Script" },
+      { label: "Sync & P&L Tree", sublabel: "Python · pgvector · Guardrails" },
       { label: "Unified Dashboard", sublabel: "Next.js · Supabase · 30+ Views" },
-      { label: "Daily Decisions", sublabel: "Loss Audits & ROAS Fixes", highlight: true },
+      { label: "Top-3 Actions", sublabel: "ROAS & Profit Turnarounds", highlight: true },
     ],
-    stack: ["Next.js", "React 19", "Supabase", "pgvector", "Python", "Apps Script", "Meta Ads"],
-  },
-  {
-    slug: "full-pnl-engine",
-    kind: "project",
-    eyebrow: "PROJECT",
-    title: "Full-P&L Engine",
-    organization: "ShopDeck",
-    period: "2026",
-    shortSummary:
-      "Deterministic P&L tree, Monte Carlo simulator & RTO nowcaster with strict code guardrails.",
-    hoverImpact: "1,000-iter Monte Carlo profit solver",
-    categories: ["Growth & P&L", "AI & SaaS", "Dashboards"],
-    visibility: "private",
-    posterImage: "/images/posters/full-pnl-engine.jpg",
-    accentHex: "#F59E0B",
-    role: "Creator & Strategy Architect",
-    location: "ShopDeck · Confidential R&D",
-    problem:
-      "Growth teams often rely on gut feel or unconstrained AI suggestions when choosing between cutting CAC, fixing RTO, or repricing COGS — risking destructive margin moves.",
-    approach:
-      "Designed a 4-layer math-first Python engine: deterministic P&L tree with an analytical break-even solver, Layer-2 code guardrails, a 1,000-iteration Monte Carlo What-If simulator, Hierarchical Empirical Bayes uplift tables, a NumPy visual product-twin engine, and a Day-5 RTO nowcaster.",
-    outcome:
-      "Ranks constrained action packages by probability of exceeding net-margin targets — keeping every strategic recommendation auditable, grounded in historical lift, and free of LLM hallucinations.",
-    kpis: [
-      { value: "4", label: "Engine Layers", detail: "Data → Guardrails → Uplift → Opt." },
-      { value: "1,000×", label: "Monte Carlo Runs", detail: "Interactive What-If simulation" },
-      { value: "0 LLM", label: "Action Normalizer", detail: "Deterministic CRM classification" },
-      { value: "Top 3", label: "Action Packages", detail: "Ranked by profit probability" },
+    stack: [
+      "Next.js",
+      "React 19",
+      "Supabase",
+      "pgvector",
+      "Python",
+      "NumPy",
+      "Monte Carlo",
+      "Empirical Bayes",
+      "Apps Script",
+      "Meta Ads",
     ],
-    episodes: [
-      {
-        number: "01",
-        title: "Deterministic P&L Tree & Guardrails",
-        summary: "Analytical break-even solver paired with hard business-logic guardrails and What-If console.",
-        tag: "Phase 1",
-      },
-      {
-        number: "02",
-        title: "Empirical Bayes Uplift Engine",
-        summary: "Zero-LLM action normalizer building an intervention panel with hierarchical lift shrinkage.",
-        tag: "Phase 2",
-      },
-      {
-        number: "03",
-        title: "Visual Twins & RTO Nowcaster",
-        summary: "Pure-NumPy product-twin similarity matching and early Day-5 RTO risk estimation.",
-        tag: "Phase 3",
-      },
-      {
-        number: "04",
-        title: "Constrained Portfolio Optimizer",
-        summary: "Chained funnel uplift engine ranking the top 3 feasible action packages per brand.",
-        tag: "Phase 4",
-      },
-    ],
-    architectureFlow: [
-      { label: "Sanitized Exports", sublabel: "Funnel & P&L Data" },
-      { label: "Deterministic Tree", sublabel: "Guardrails & Break-Even" },
-      { label: "Bayes + Nowcaster", sublabel: "Visual Twins & RTO Risk" },
-      { label: "Top-3 Playbooks", sublabel: "P(Net Profit > 5%)", highlight: true },
-    ],
-    stack: ["Python", "NumPy", "Empirical Bayes", "Monte Carlo", "Neon Postgres", "pgvector"],
   },
   {
     slug: "jobpilot-saas",
@@ -141,52 +104,49 @@ export const PROJECTS: CatalogItem[] = [
     hoverImpact: "Web + Chrome MV3 + Desktop app",
     categories: ["AI & SaaS", "Automation"],
     visibility: "private",
-    posterImage: "/images/posters/jobpilot-saas.jpg",
     accentHex: "#2563EB",
     role: "Founder & Full-Stack Builder",
     problem:
-      "Job hunting across portals is repetitive, slow, and prone to generic resumes — while naive automation breaks easily or risks account safety.",
+      "Job hunting across portals is repetitive, slow, and prone to generic resumes, while naive automation breaks easily or puts accounts at risk.",
     approach:
-      "Engineered a multi-tenant monorepo combining Next.js 15 + Clerk + Drizzle with forced Postgres Row-Level Security across 13 tenant tables, serverless XeLaTeX 1-page CV tailoring, per-user Gmail OAuth2 outreach, a Chrome MV3 autofill extension (user always clicks Submit), and an Electron desktop companion with self-healing selector playbooks.",
+      "Built a multi-tenant monorepo with Next.js 15, Clerk, and Drizzle using forced Postgres Row-Level Security across 13 tenant tables, serverless XeLaTeX 1-page CV tailoring, per-user Gmail OAuth2 outreach, a Chrome MV3 autofill extension (user always presses Submit), and an Electron desktop companion with self-healing selector playbooks.",
     outcome:
       "Shipped public Windows & macOS desktop installers via GitHub Releases, automated tenant-isolation tests, and DPDP-compliant cascading account deletion.",
     kpis: [
-      { value: "13", label: "RLS Tenant Tables", detail: "Strict multi-tenant isolation" },
-      { value: "3", label: "Client Surfaces", detail: "Web, Chrome MV3 & Electron" },
-      { value: "1-Page", label: "XeLaTeX CV", detail: "Dynamic per-JD tailoring" },
-      { value: "v1 → v2", label: "Shipped Releases", detail: "Windows & macOS installers" },
+      { value: "13", label: "RLS Tenant Tables" },
+      { value: "3", label: "Client Surfaces" },
+      { value: "1-Page", label: "XeLaTeX CV" },
+      { value: "v1 → v2", label: "Shipped Releases" },
     ],
     episodes: [
       {
         number: "01",
         title: "Multi-Tenant Web & RLS Database",
-        summary: "Next.js 15 + Clerk auth + usage ledger + durable Postgres command queue with automated isolation tests.",
+        summary:
+          "Next.js 15, Clerk auth, usage ledger, and durable Postgres command queue with automated isolation tests.",
         tag: "packages/db & web",
       },
       {
         number: "02",
         title: "Tailored XeLaTeX CV & Outreach",
-        summary: "Serverless LLM drafting + 1-page PDF resume tailoring + per-user Gmail OAuth2 referral flows.",
+        summary:
+          "Serverless LLM drafting, 1-page PDF resume tailoring, and per-user Gmail OAuth2 referral flows.",
         tag: "AI Engine",
       },
       {
         number: "03",
         title: "Chrome MV3 Apply Sprint Extension",
-        summary: "1-click rescue autofill keeping humans strictly in control of final submissions.",
+        summary:
+          "1-click rescue autofill keeping humans in control of final submissions.",
         tag: "Extension",
       },
       {
         number: "04",
         title: "Electron Desktop Companion",
-        summary: "Runs on residential IP with isolated Chrome profiles, safety guardrails, and Safe Copilot toggle.",
+        summary:
+          "Runs locally with isolated Chrome profiles, safety guardrails, and Safe Copilot toggle.",
         tag: "Desktop",
       },
-    ],
-    architectureFlow: [
-      { label: "Job Discovery", sublabel: "Canonical Shared Catalog" },
-      { label: "AI + XeLaTeX", sublabel: "1-Page Tailored CV" },
-      { label: "RLS Queue", sublabel: "Drizzle · Clerk · OAuth2" },
-      { label: "Safe Apply", sublabel: "MV3 + Electron Companion", highlight: true },
     ],
     stack: ["Next.js 15", "Clerk", "Drizzle", "Postgres RLS", "Electron", "Chrome MV3", "XeLaTeX"],
     links: [
@@ -205,7 +165,7 @@ export const PROJECTS: CatalogItem[] = [
     organization: "Open Source · Ad Tech",
     period: "2026",
     shortSummary:
-      "Strategic brief & prompt engine turning product URLs into high-converting Meta ad concepts.",
+      "Brief & prompt generator turning product URLs into high-converting Meta ad concepts.",
     hoverImpact: "URL → Static & video Meta briefs",
     categories: ["Growth & P&L", "AI & SaaS"],
     visibility: "public",
@@ -213,22 +173,16 @@ export const PROJECTS: CatalogItem[] = [
     accentHex: "#E50914",
     role: "Creator & Strategy Lead",
     problem:
-      "Generic AI ad copy ignores hook psychology, Meta auction mechanics, and visual direction — producing creatives that burn budget without stopping the scroll.",
+      "Generic AI ad copy ignores hook psychology, Meta auction mechanics, and visual direction, producing ads that burn budget without stopping the scroll.",
     approach:
-      "Codified deep creative-strategy playbooks (hook strategy, angle directions, Meta algorithm heuristics) into a Next.js 15 + FastAPI + Claude/LangChain + Supabase (pgvector) workflow that transforms product URLs and brand assets into production-ready static and video briefs.",
+      "Codified creative-strategy playbooks (hook strategy, angle directions, Meta algorithm notes) into a Next.js 15 + FastAPI + Claude/LangChain + Supabase (pgvector) app that turns product URLs and brand assets into static and video briefs.",
     outcome:
-      "Publicly documented repo with structured strategy playbooks and a modern Framer Motion workspace bridging growth strategy and creative execution.",
+      "Public repository combining structured performance-marketing playbooks with a working creative-brief workspace.",
     kpis: [
-      { value: "4", label: "Strategy Playbooks", detail: "Hooks, Meta algo & brand rules" },
-      { value: "2", label: "Output Formats", detail: "Static image & video briefs" },
-      { value: "Public", label: "Open Repository", detail: "Available on GitHub" },
-      { value: "Next 15", label: "Full-Stack App", detail: "FastAPI + pgvector backend" },
-    ],
-    architectureFlow: [
-      { label: "Product URL", sublabel: "Assets & Angle Direction" },
-      { label: "Strategy RAG", sublabel: "Hook & Meta Algo Playbooks" },
-      { label: "Brief Generator", sublabel: "FastAPI · Claude · LangChain" },
-      { label: "Ad Concepts", sublabel: "Static & Video Prompts", highlight: true },
+      { value: "4", label: "Strategy Playbooks" },
+      { value: "2", label: "Output Formats" },
+      { value: "Public", label: "Open Repo" },
+      { value: "Next 15", label: "Full-Stack App" },
     ],
     stack: ["Next.js 15", "Framer Motion", "Zustand", "FastAPI", "LangChain", "Supabase pgvector"],
     links: [
@@ -240,41 +194,6 @@ export const PROJECTS: CatalogItem[] = [
     ],
   },
   {
-    slug: "meta-asset-portal",
-    kind: "project",
-    eyebrow: "PROJECT",
-    title: "Meta Asset Portal",
-    organization: "ShopDeck",
-    period: "2026",
-    shortSummary:
-      "Automated Meta Business Page, Ad Account & Catalogue assignment portal with live SSE logs.",
-    hoverImpact: "Automated multi-asset Meta onboarding",
-    categories: ["Automation", "Growth & P&L", "Dashboards"],
-    visibility: "private",
-    posterImage: "/images/posters/meta-asset-portal.jpg",
-    accentHex: "#6366F1",
-    role: "Creator & Automation Builder",
-    problem:
-      "Manually granting employees access to Facebook Pages, Ad Accounts, and Catalogues across dozens of sellers was slow, error-prone, and a daily ops bottleneck.",
-    approach:
-      "Built a split-stack internal portal: Next.js frontend on Vercel, containerized Express + Playwright worker on Render with a persistent session volume, Server-Sent Events (SSE) for real-time step logging, and a Google Apps Script lookup bridge.",
-    outcome:
-      "Turned repetitive manual Business Manager clicks into a 1-click self-serve lookup and streamed execution workflow with clear status visibility.",
-    kpis: [
-      { value: "3", label: "Asset Types", detail: "Page, Ad Account & Catalogue" },
-      { value: "SSE", label: "Live Streaming", detail: "Real-time execution logs" },
-      { value: "Docker", label: "Playwright Worker", detail: "Persistent authenticated profile" },
-      { value: "1-Click", label: "Seller Lookup", detail: "Google Apps Script bridge" },
-    ],
-    architectureFlow: [
-      { label: "Seller ID Lookup", sublabel: "Apps Script → Sheet" },
-      { label: "Next.js Portal", sublabel: "Asset Card & Email Input" },
-      { label: "Express + Docker", sublabel: "Playwright Persistent Flow" },
-      { label: "Live SSE Logs", sublabel: "Confirmed Access Grant", highlight: true },
-    ],
-    stack: ["Next.js", "Express", "Playwright", "Docker", "SSE", "Apps Script"],
-  },
-  {
     slug: "deckly",
     kind: "project",
     eyebrow: "PROJECT",
@@ -282,131 +201,25 @@ export const PROJECTS: CatalogItem[] = [
     organization: "Independent Build",
     period: "2026",
     shortSummary:
-      "AI presentation generator governed by a strict design constitution & slide-intent taxonomy.",
-    hoverImpact: "Human-grade slide layout taxonomy",
+      "AI presentation generator governed by a design constitution & slide-intent taxonomy.",
+    hoverImpact: "Structured slide layout taxonomy",
     categories: ["AI & SaaS", "Brand & Strategy"],
     visibility: "private",
-    posterImage: "/images/posters/deckly.jpg",
     accentHex: "#94A3B8",
     role: "Product Architect & Builder",
     problem:
-      "Most AI deck tools produce generic, over-decorated slides that fail corporate clarity and brand consistency standards.",
+      "Most AI deck tools produce generic, cluttered slides that fail corporate clarity and brand consistency standards.",
     approach:
-      "Authored a living Brand & Design Constitution defining slide-intent classification rules, layout blocks per intent, adaptive template tokens, and an AI component registry powering a Next.js + GenAI presentation builder.",
+      "Wrote a Brand & Design Constitution defining slide-intent classification rules, layout blocks per intent, adaptive template tokens, and a UI component registry for a Next.js + GenAI deck builder.",
     outcome:
-      "Established a disciplined design-system-first architecture that separates narrative intent from layout execution for boardroom-ready decks.",
+      "Clean design-system architecture that separates narrative intent from layout execution for boardroom-ready decks.",
     kpis: [
-      { value: "6+", label: "Design Specs", detail: "Intent, blocks & brand tokens" },
-      { value: "Adaptive", label: "Template Engine", detail: "Theme-faithful slide layouts" },
-      { value: "Next.js", label: "Web Workspace", detail: "Modular UI component registry" },
-      { value: "GenAI", label: "Slide Synthesis", detail: "Structured prompt pipelines" },
+      { value: "6+", label: "Design Specs" },
+      { value: "Adaptive", label: "Template Engine" },
+      { value: "Next.js", label: "Web Workspace" },
+      { value: "GenAI", label: "Slide Synthesis" },
     ],
     stack: ["Next.js", "TypeScript", "Design Systems", "GenAI", "Taxonomy Architecture"],
-  },
-  {
-    slug: "relayiq-agentic-system",
-    kind: "project",
-    eyebrow: "PROJECT",
-    title: "RelayIQ Agentic System",
-    organization: "Independent Build",
-    period: "2026",
-    shortSummary:
-      "Mastra agentic AI dashboard with Modal 24/7 cron workers & Playwright portal bridge.",
-    hoverImpact: "24/7 serverless multi-portal AI agent",
-    categories: ["AI & SaaS", "Automation", "Dashboards"],
-    visibility: "private",
-    posterImage: "/images/posters/relayiq.jpg",
-    accentHex: "#06B6D4",
-    role: "Creator & Systems Builder",
-    problem:
-      "Staying on top of job alerts, tailored outreach, reply checks, and tracking across LinkedIn, Naukri, Wellfound, Foundit, and IIMjobs creates massive daily friction.",
-    approach:
-      "Architected a Mastra Agentic AI Dashboard on Vercel backed by Neon Postgres + pgvector, Modal serverless cron workers running DeepSeek drafting and Gmail/IMAP reply suppression, and a Windows Playwright persistent-profile bridge.",
-    outcome:
-      "Created an end-to-end cloud-coordinated job-ops brain with encrypted credential vaults, pause/resume workflows, and simulated mailbox pytest coverage.",
-    kpis: [
-      { value: "5", label: "Job Portals", detail: "LinkedIn, Naukri, Wellfound & more" },
-      { value: "24/7", label: "Cron Workers", detail: "Modal serverless execution" },
-      { value: "pgvector", label: "Knowledge Base", detail: "Role-aware context retrieval" },
-      { value: "Pytest", label: "Workflow Tests", detail: "Isolated temp-table suite" },
-    ],
-    architectureFlow: [
-      { label: "Alert Ingestion", sublabel: "Emails & ATS Boards" },
-      { label: "Mastra Cloud Brain", sublabel: "Neon pgvector + LLM" },
-      { label: "Modal Cron", sublabel: "Drafting & IMAP Suppression" },
-      { label: "Playwright Bridge", sublabel: "Human-Gated Outreach", highlight: true },
-    ],
-    stack: ["Next.js", "Mastra", "Modal", "Neon Postgres", "pgvector", "Playwright", "Python"],
-  },
-  {
-    slug: "meowman-n8n",
-    kind: "project",
-    eyebrow: "PROJECT",
-    title: "MeowMan n8n Pipeline",
-    organization: "Creative Automation",
-    period: "2026",
-    shortSummary:
-      "Self-hosted n8n media automation pipeline on Railway with custom FFmpeg/FFprobe Docker build.",
-    hoverImpact: "End-to-end automated video rendering",
-    categories: ["Automation", "AI & SaaS"],
-    visibility: "private",
-    posterImage: "/images/posters/meowman-n8n.jpg",
-    accentHex: "#F97316",
-    role: "Creator & DevOps Builder",
-    problem:
-      "Producing short-form stylized video reels repeatedly with captions, audio, and consistent framing is tedious and expensive on SaaS video tools.",
-    approach:
-      "Built a custom Dockerfile extending n8n with static FFmpeg 8.0, FFprobe, and DejaVu caption fonts on Railway Hobby with managed Postgres, persistent volumes, execution pruning, and automated health checks.",
-    outcome:
-      "Zero-SaaS-lock-in creative automation server capable of executing local FFmpeg rendering jobs directly inside orchestrated n8n workflows.",
-    kpis: [
-      { value: "FFmpeg 8", label: "Static Binary", detail: "Baked into custom n8n image" },
-      { value: "Railway", label: "Self-Hosted", detail: "Postgres + persistent volume" },
-      { value: "Auto-Prune", label: "Storage Guard", detail: "Stays well under 5 GB limit" },
-      { value: "n8n MCP", label: "API Ready", detail: "Programmatic workflow deploy" },
-    ],
-    stack: ["n8n", "Docker", "FFmpeg", "PostgreSQL", "Railway", "Automation"],
-  },
-  {
-    slug: "taskos",
-    kind: "project",
-    eyebrow: "PROJECT",
-    title: "TaskOS",
-    organization: "Open Source · Ops Tool",
-    period: "2026",
-    shortSummary:
-      "React ops command center paired with a WhatsApp AI bot backend & seller intelligence views.",
-    hoverImpact: "WhatsApp-to-Dashboard AI task sync",
-    categories: ["Dashboards", "Automation", "AI & SaaS"],
-    visibility: "public",
-    posterImage: "/images/posters/taskos.jpg",
-    accentHex: "#14B8A6",
-    role: "Full-Stack Builder",
-    problem:
-      "Growth teams coordinate urgent seller actions inside WhatsApp chats, where critical tasks and alerts vanish quickly without structured tracking.",
-    approach:
-      "Paired a Vite + React Command Center (CommandCenter, DataAlerts, SellerIntelligence, TaskBoard, TeamPerformance) with a Node.js WhatsApp backend featuring AI message parsing and Supabase Auth.",
-    outcome:
-      "Bridges informal chat updates into searchable, accountable team boards and data-alert dashboards.",
-    kpis: [
-      { value: "5", label: "Core Views", detail: "Command, Alerts, Sellers, Board, Team" },
-      { value: "WhatsApp", label: "Bot Backend", detail: "Node.js + AI ingestion" },
-      { value: "2 Repos", label: "Public Source", detail: "Clean frontend/backend split" },
-      { value: "Supabase", label: "Auth & Storage", detail: "Shared session layer" },
-    ],
-    stack: ["React", "Vite", "Node.js", "WhatsApp API", "Supabase Auth", "AI Parsing"],
-    links: [
-      {
-        label: "Frontend Repo",
-        href: "https://github.com/yashdesai117/TaskOS-Frontend",
-        kind: "github",
-      },
-      {
-        label: "Backend Repo",
-        href: "https://github.com/yashdesai117/TaskOS-Backend",
-        kind: "github",
-      },
-    ],
   },
   {
     slug: "growthx-ai",
@@ -416,24 +229,23 @@ export const PROJECTS: CatalogItem[] = [
     organization: "SaaS Prototype",
     period: "2026",
     shortSummary:
-      "AI-assisted D2C analytics SaaS tracking channels, SKU economics & automated insights.",
+      "D2C analytics SaaS tracking channels, SKU economics & automated insights.",
     hoverImpact: "FastAPI + Celery + AES-256 vault",
     categories: ["Growth & P&L", "AI & SaaS", "Dashboards"],
     visibility: "public",
-    posterImage: "/images/posters/growthx-ai.jpg",
     accentHex: "#EA580C",
     role: "Product & Full-Stack Builder",
     problem:
-      "Smaller D2C founders struggle to connect channel spend, SKU-level performance, and AI narrative insights without hiring an analytics team.",
+      "Smaller D2C founders struggle to connect channel spend, SKU-level performance, and written insights without hiring an analytics team.",
     approach:
-      "Built a Next.js 14 + Recharts + Supabase SSR dashboard (overview, channels, insights, SKUs, settings) powered by a FastAPI + Celery/Redis backend integrating Anthropic, Google GenAI, Resend emails, and AES-256-GCM encrypted credential storage.",
+      "Built a Next.js 14 + Recharts + Supabase SSR dashboard (overview, channels, insights, SKUs, settings) paired with a FastAPI + Celery/Redis backend using Anthropic, Google GenAI, Resend, and AES-256-GCM encrypted credential storage.",
     outcome:
-      "Clean SaaS architecture demonstrating end-to-end encrypted data connectors, background insight workers, and multi-channel executive reporting.",
+      "Clean SaaS prototype covering encrypted connectors, background insight workers, and multi-channel reporting.",
     kpis: [
-      { value: "AES-256", label: "GCM Vault", detail: "Encrypted channel credentials" },
-      { value: "Dual LLM", label: "AI Insights", detail: "Anthropic + Google GenAI" },
-      { value: "Celery", label: "Async Workers", detail: "Redis-backed job pipeline" },
-      { value: "Next 14", label: "Recharts UI", detail: "SKUs, channels & overview" },
+      { value: "AES-256", label: "GCM Vault" },
+      { value: "Dual LLM", label: "AI Insights" },
+      { value: "Celery", label: "Async Workers" },
+      { value: "Next 14", label: "Recharts UI" },
     ],
     stack: ["Next.js 14", "Recharts", "Supabase", "FastAPI", "Celery", "Redis", "Anthropic"],
     links: [
@@ -452,24 +264,23 @@ export const PROJECTS: CatalogItem[] = [
     organization: "Open Source · Mobile & Web",
     period: "2026",
     shortSummary:
-      "Automated SMS expense tracker for Android with home-screen widget & 3D Bento web companion.",
+      "Automated SMS expense tracker for Android with home-screen widget & web companion.",
     hoverImpact: "Zero-manual SMS expense tracking",
     categories: ["Automation", "Dashboards"],
     visibility: "public",
-    posterImage: "/images/posters/paisatrack.jpg",
     accentHex: "#D4AF37",
     role: "Creator & Mobile/Web Builder",
     problem:
       "Manual expense tracking apps fail after a week because logging every UPI and card spend creates friction.",
     approach:
-      "Built a Kotlin Android app with cloud APK builds via GitHub Actions that parses bank/UPI SMS messages into an always-visible widget and floating pill — paired with a React + TypeScript + shadcn Bento web companion featuring a 30-day strip, speedometer burn-rate gauge, and 3D fanned card stack.",
+      "Built a Kotlin Android app with cloud APK builds via GitHub Actions that parses bank/UPI SMS messages into a home-screen widget and floating pill, paired with a React + TypeScript + shadcn web companion.",
     outcome:
-      "Fully open-source personal finance suite combining tactile Bento aesthetics, 1-tap recategorization, and dual Obsidian Dark / Light themes.",
+      "Open-source personal finance suite with a 30-day spend strip, burn-rate gauge, fanned bank card stack, and 1-tap recategorization.",
     kpis: [
-      { value: "30-Day", label: "Spend Strip", detail: "Interactive daily allowance" },
-      { value: "3D Stack", label: "Bank Cards", detail: "Fanned spring-physics UI" },
-      { value: "APK CI", label: "Cloud Build", detail: "GitHub Actions Android pipeline" },
-      { value: "1-Tap", label: "Recategorize", detail: "Instant category reallocation" },
+      { value: "30-Day", label: "Spend Strip" },
+      { value: "3D Stack", label: "Bank Cards" },
+      { value: "APK CI", label: "Cloud Build" },
+      { value: "1-Tap", label: "Recategorize" },
     ],
     stack: ["Kotlin", "Android", "React", "TypeScript", "shadcn/ui", "Tailwind CSS", "GitHub Actions"],
     links: [
@@ -479,6 +290,164 @@ export const PROJECTS: CatalogItem[] = [
         kind: "github",
       },
     ],
+  },
+];
+
+export const CASE_COMPS: CatalogItem[] = [
+  {
+    slug: "ey-techathon-kubero",
+    kind: "casecomp",
+    eyebrow: "EY TECHATHON 5.0",
+    title: "Kubero — Finance for Bharat",
+    organization: "EY Techathon 5.0 · IIFT Kolkata",
+    period: "Nov. 2024",
+    shortSummary:
+      "Vernacular AI financial literacy, goals & mentorship app designed for underserved women across Bharat.",
+    hoverImpact: "6-slide deck · 114-respondent primary study",
+    categories: ["Brand & Strategy", "AI & SaaS"],
+    visibility: "cv",
+    deckPdfPath: "/decks/ey-techathon.pdf",
+    slideCount: 6,
+    accentHex: "#FFE600",
+    role: "Team desai_kd26 · Design & Product",
+    location: "IIFT Kolkata",
+    problem:
+      "Only 27% of Indians are financially literate, and 80% of rural women lack financial knowledge — limiting confidence in savings, credit, and micro-enterprise decisions.",
+    approach:
+      "Surveyed 114 respondents (56.4% / 43.6% split) and profiled two rural women personas to design Kubero: a regional-language mobile app combining AI-generated learning modules (Academy), financial health checkups (Goals), peer mentorship (Connect), and a voice-first Kubero AI advisor.",
+    outcome:
+      "Delivered a 6-slide Executive Summary covering primary/secondary research, full UX screens, product flows, and implementation roadmap.",
+    kpis: [
+      { value: "114", label: "Respondents" },
+      { value: "56%", label: "Wanted AI Advisory" },
+      { value: "27%", label: "India Fin-Literate" },
+      { value: "6 Slides", label: "Deck PDF" },
+    ],
+    stack: ["Product Design", "Figma", "Canva", "Primary Research", "Fintech UX"],
+  },
+  {
+    slug: "tcpl-tata-sampann",
+    kind: "casecomp",
+    eyebrow: "TATA CONSUMER PRODUCTS",
+    title: "TATA Sampann Marinade Mix",
+    organization: "TCPL Case Competition · IIFT Kolkata",
+    period: "MBA 2024–26",
+    shortSummary:
+      "Category entry, marketing mix, distribution & financial plan for ready-to-use authentic Indian marinades.",
+    hoverImpact: "6-slide deck · 112 respondents · 80.4% trial intent",
+    categories: ["Brand & Strategy", "Growth & P&L"],
+    visibility: "cv",
+    deckPdfPath: "/decks/tcpl.pdf",
+    slideCount: 6,
+    accentHex: "#22C55E",
+    role: "3-Member Team · IIFT Kolkata",
+    location: "IIFT Kolkata",
+    problem:
+      "7 in 10 Indians consume non-vegetarian food and crave restaurant-style dishes like biryani and tikka, yet home preparation feels complex and time-consuming.",
+    approach:
+      "Ran a 112-respondent survey plus 3 in-depth chef and homemaker interviews, sized the global marinades market (US$7.1B in 2021 to US$11.1B by 2030), benchmarked Indian vs global peers, and built the full 4P marketing mix, distribution, promotion, and financials.",
+    outcome:
+      "Validated 81.2% authenticity importance and 80.4% purchase intent for a convenient marinade-mix line positioning TATA Sampann as a MasterBrand in the Indian pantry.",
+    kpis: [
+      { value: "112", label: "Respondents" },
+      { value: "81.2%", label: "Value Authenticity" },
+      { value: "80.4%", label: "Likely to Try" },
+      { value: "6 Slides", label: "Deck PDF" },
+    ],
+    stack: ["Category Entry", "FMCG Marketing", "4P Mix", "Primary Research", "Financials"],
+  },
+  {
+    slug: "bajaj-atom-fantastic-four",
+    kind: "casecomp",
+    eyebrow: "BAJAJ FINSERV ATOM",
+    title: "Fantastic Four — Debt Mutual Funds",
+    organization: "Bajaj Finserv ATOM CEO's Challenge",
+    period: "MBA 2024–26",
+    shortSummary:
+      "Strategy to shift Rs. 24.5L Cr idle CASA savings into Debt Mutual Funds across digital & distributor channels.",
+    hoverImpact: "7-slide deck · PS5_BFAMC",
+    categories: ["Brand & Strategy", "Growth & P&L"],
+    visibility: "cv",
+    deckPdfPath: "/decks/fantastic-four-iiftk.pdf",
+    slideCount: 7,
+    accentHex: "#3B82F6",
+    role: "Team Fantastic Four · IIFT Kolkata",
+    location: "IIFT Kolkata",
+    problem:
+      "Rs. 24.5L Cr sits idle in Indian savings and current accounts while Debt Mutual Funds represent just 8% of household deposits — creating Rs. 91K Cr in estimated opportunity loss.",
+    approach:
+      "Mapped four root causes (financial literacy gaps, safety/FD bias, familiarity bias, and 45% onboarding drop-off) across digital, distributor, and partnership channels to design a trust-first acquisition and activation playbook.",
+    outcome:
+      "Presented a 7-slide end-to-end solution under PS5_BFAMC connecting behavioral insights, channel strategy, and conversion fixes.",
+    kpis: [
+      { value: "24.5L Cr", label: "Idle CASA Pool" },
+      { value: "91K Cr", label: "Opportunity Loss" },
+      { value: "45%", label: "DMF Drop-Off" },
+      { value: "7 Slides", label: "Deck PDF" },
+    ],
+    stack: ["Wealth GTM", "Behavioral Finance", "Distribution", "Root-Cause Analysis"],
+  },
+  {
+    slug: "samsung-edge-arena",
+    kind: "casecomp",
+    eyebrow: "SAMSUNG E.D.G.E.",
+    title: "Samsung Arena — Retail-Tainment",
+    organization: "Samsung E.D.G.E. · Team Falcon",
+    period: "MBA 2024–26",
+    shortSummary:
+      "In-store AR/VR gaming zone & Smart Cafe concept transforming Samsung retail stores into experiential hubs.",
+    hoverImpact: "4-slide deck · 167 respondents · 84% AR/VR lift",
+    categories: ["Brand & Strategy", "Growth & P&L"],
+    visibility: "cv",
+    deckPdfPath: "/decks/samsung-edge.pdf",
+    slideCount: 4,
+    accentHex: "#38BDF8",
+    role: "Team Falcon · IIFT Kolkata",
+    location: "IIFT Kolkata",
+    problem:
+      "Smartphone flagship stores risk feeling transactional as Gen Z buyers seek hands-on, memorable offline experiences before switching brands.",
+    approach:
+      "Surveyed 167 consumers and studied global AR/VR retail benchmarks (Zara, IKEA, Sephora, Nike, Adidas) to propose Samsung Arena: an in-store VR gaming zone paired with a Smart Samsung cafe.",
+    outcome:
+      "Showed 84% stronger brand connection from AR/VR, 50% VR gaming interest, 72% smart cafe appeal, and 52% organic recommendation intent.",
+    kpis: [
+      { value: "167", label: "Respondents" },
+      { value: "84%", label: "Brand Connection" },
+      { value: "72%", label: "Smart Cafe Appeal" },
+      { value: "4 Slides", label: "Deck PDF" },
+    ],
+    stack: ["Retail Experience", "AR/VR Strategy", "Consumer Survey", "GTM Plan"],
+  },
+  {
+    slug: "schneider-volt-msme",
+    kind: "casecomp",
+    eyebrow: "SCHNEIDER ELECTRIC VOLT",
+    title: "Schneider VOLT — MSME Energy GTM",
+    organization: "Schneider Electric VOLT Season 1",
+    period: "MBA 2024–26",
+    shortSummary:
+      "Go-to-market plan scaling TAXPL smart energy & IoT safety solutions across Indian MSMEs.",
+    hoverImpact: "5-slide deck · Mfg, Construction & Hospitality",
+    categories: ["Brand & Strategy", "Growth & P&L"],
+    visibility: "cv",
+    deckPdfPath: "/decks/schneider-volt.pdf",
+    slideCount: 5,
+    accentHex: "#10B981",
+    role: "Team Insight_Out · IIFT Kolkata",
+    location: "IIFT Kolkata",
+    problem:
+      "Indian MSMEs face rising electricity bills, unplanned equipment outages, and low awareness of IoT-based energy monitoring and safety systems.",
+    approach:
+      "Segmented 20.15M+ manufacturing, 550K+ construction, and high-CAGR hospitality MSMEs alongside 3 stakeholder interviews (electrical store, cold storage, hotel operator) to shape TAXPL's B2B energy-monitoring, MCB/RCD safety, and IoT go-to-market strategy.",
+    outcome:
+      "Delivered a 5-slide GTM blueprint prioritizing high-payback segments, installer enablement, and cost-saving positioning.",
+    kpis: [
+      { value: "3", label: "Core MSME Sectors" },
+      { value: "20–30%", label: "Energy Saving Est." },
+      { value: "3", label: "Field Interviews" },
+      { value: "5 Slides", label: "Deck PDF" },
+    ],
+    stack: ["B2B GTM", "MSME Segmentation", "Field Interviews", "IoT Strategy"],
   },
 ];
 
@@ -494,21 +463,20 @@ export const EXPERIENCE: CatalogItem[] = [
     hoverImpact: "Turned ~40 D2C brands profitable",
     categories: ["Growth & P&L", "Dashboards", "Automation"],
     visibility: "cv",
-    gradientClass: "from-[#065f46] via-[#022c22] to-[#080808]",
     accentHex: "#10B981",
     role: "Growth Manager",
     location: "ShopDeck",
     problem:
       "Scaling 150 diverse D2C brands simultaneously requires disciplined input/output KPIs, fast P&L diagnostics, and strong creative & campaign execution.",
     approach:
-      "Leading a 7-member pod (5 direct, 2 indirect) across day-to-day ops and escalations while steering Rs. 45L monthly Meta ad spend, optimizing full P&L levers (RTO, COGS, ads), and building a unified KPI & benchmarking dashboard replacing 15–20 daily Google Sheets.",
+      "Leading a 7-member pod (5 direct, 2 indirect) across day-to-day ops and escalations while steering Rs. 45L monthly Meta ad spend, optimizing full P&L levers (RTO, COGS, ads), and building a unified KPI & P&L dashboard replacing 15–20 daily Google Sheets.",
     outcome:
       "Sustained 3.5–4x weekly ROAS, transitioned ~40 D2C brands to profitability, and curbed losses across 50–60 brands every week via unit P&L audits and cross-functional fixes.",
     kpis: [
-      { value: "150", label: "D2C Brands", detail: "7-member team (5D + 2I)" },
-      { value: "Rs. 45L", label: "Monthly Ad Spend", detail: "3.5–4x weekly ROAS" },
-      { value: "~40", label: "Profitable Brands", detail: "Full P&L lever turnaround" },
-      { value: "50–60", label: "Weekly Loss Audits", detail: "RTO, COGS & creative fixes" },
+      { value: "150", label: "D2C Brands" },
+      { value: "Rs. 45L", label: "Monthly Ad Spend" },
+      { value: "~40", label: "Profitable Brands" },
+      { value: "50–60", label: "Weekly Loss Audits" },
     ],
     stack: ["Meta Ads", "P&L Ownership", "Team Leadership", "RTO Optimization", "Unit Economics", "Next.js"],
   },
@@ -523,7 +491,6 @@ export const EXPERIENCE: CatalogItem[] = [
     hoverImpact: "Cut CAC by 15% in 13 months",
     categories: ["Growth & P&L", "Brand & Strategy"],
     visibility: "cv",
-    gradientClass: "from-[#9a3412] via-[#3b1305] to-[#080808]",
     accentHex: "#F97316",
     role: "Growth Associate",
     location: "Draftpunks · 13 Months",
@@ -534,10 +501,10 @@ export const EXPERIENCE: CatalogItem[] = [
     outcome:
       "Delivered 48% GMV growth in 13 months, lifted ROAS by 48%, cut CAC by 15%, and boosted Shopify conversion rate by 57%.",
     kpis: [
-      { value: "+48%", label: "GMV Growth", detail: "In 13 months" },
-      { value: "+48%", label: "ROAS Lift", detail: "Paid media rebuild" },
-      { value: "-15%", label: "CAC Reduction", detail: "Account & creative overhaul" },
-      { value: "+57%", label: "Shopify CVR", detail: "PDP, SEO & UX redesign" },
+      { value: "+48%", label: "GMV Growth" },
+      { value: "+48%", label: "ROAS Lift" },
+      { value: "-15%", label: "CAC Reduction" },
+      { value: "+57%", label: "Shopify CVR" },
     ],
     stack: ["Meta Ads", "Google Ads", "Shopify", "CRO Testing", "SEO", "Creator Campaigns"],
   },
@@ -552,7 +519,6 @@ export const EXPERIENCE: CatalogItem[] = [
     hoverImpact: "Diagnosed 4 channel bottlenecks",
     categories: ["Brand & Strategy", "Growth & P&L"],
     visibility: "cv",
-    gradientClass: "from-[#881337] via-[#310715] to-[#080808]",
     accentHex: "#F43F5E",
     role: "Sales & Marketing Intern",
     location: "Amul · Summer Internship",
@@ -563,10 +529,10 @@ export const EXPERIENCE: CatalogItem[] = [
     outcome:
       "Diagnosed 4 channel sales bottlenecks, expanded prospect coverage by 18% across 5 high-potential zones, and delivered a go-to-market viability assessment for the bio-fertilizer product line.",
     kpis: [
-      { value: "4", label: "Bottlenecks Found", detail: "Distributor channel audits" },
-      { value: "+18%", label: "Prospect Coverage", detail: "Across 5 priority zones" },
-      { value: "3-Yr", label: "Sales Dataset", detail: "Territory mapping analysis" },
-      { value: "New Line", label: "Viability Study", detail: "Bio-fertilizer fieldwork" },
+      { value: "4", label: "Bottlenecks Found" },
+      { value: "+18%", label: "Prospect Coverage" },
+      { value: "3-Yr", label: "Sales Dataset" },
+      { value: "New Line", label: "Viability Study" },
     ],
     stack: ["Territory Mapping", "Channel Audits", "Primary Research", "MS Excel", "GTM Strategy"],
   },
@@ -581,7 +547,6 @@ export const EXPERIENCE: CatalogItem[] = [
     hoverImpact: "Benchmarked 30+ EdTech peers",
     categories: ["Brand & Strategy", "Growth & P&L"],
     visibility: "cv",
-    gradientClass: "from-[#312e81] via-[#131136] to-[#080808]",
     accentHex: "#818CF8",
     role: "Brand Management Intern",
     location: "PrepBee (EdTech Startup)",
@@ -592,8 +557,8 @@ export const EXPERIENCE: CatalogItem[] = [
     outcome:
       "Sharpened pricing and positioning while lifting 60-day top-of-funnel engagement by 15% across channels.",
     kpis: [
-      { value: "30+", label: "Peers Benchmarked", detail: "Pricing & positioning map" },
-      { value: "+15%", label: "ToF Engagement", detail: "60-day channel uplift" },
+      { value: "30+", label: "Peers Benchmarked" },
+      { value: "+15%", label: "ToF Engagement" },
     ],
     stack: ["Brand Positioning", "Competitive Research", "Content Strategy", "Analytics"],
   },
@@ -608,7 +573,6 @@ export const EXPERIENCE: CatalogItem[] = [
     hoverImpact: "Screened 40+ stocks across 4 sectors",
     categories: ["Brand & Strategy"],
     visibility: "cv",
-    gradientClass: "from-[#78350f] via-[#2c1306] to-[#080808]",
     accentHex: "#D97706",
     role: "Strategy & Research Intern",
     location: "Banesto Wealth (Wealth Mgmt.)",
@@ -619,8 +583,8 @@ export const EXPERIENCE: CatalogItem[] = [
     outcome:
       "Formulated the GTM service portfolio and selected 5 core holdings from 40+ stocks across 4 sectors for the initial investment thesis.",
     kpis: [
-      { value: "45+", label: "Peers & Fintechs", detail: "GTM benchmarking scope" },
-      { value: "5 / 40+", label: "Core Holdings", detail: "Across 4 equity sectors" },
+      { value: "45+", label: "Peers & Fintechs" },
+      { value: "5 / 40+", label: "Core Holdings" },
     ],
     stack: ["GTM Strategy", "Competitive Benchmarking", "Equity Screening", "Financial Research"],
   },
@@ -638,7 +602,6 @@ export const VENTURES: CatalogItem[] = [
     hoverImpact: "-20% print costs via vendor negotiation",
     categories: ["Growth & P&L", "Brand & Strategy"],
     visibility: "cv",
-    gradientClass: "from-[#27272a] via-[#141416] to-[#09090b]",
     accentHex: "#F59E0B",
     role: "Founder",
     problem:
@@ -646,12 +609,12 @@ export const VENTURES: CatalogItem[] = [
     approach:
       "Ran student demand validation, launched 30+ designs across 8 SKUs, and negotiated directly with print vendors to expand debut gross margins.",
     outcome:
-      "Generated Rs. 3L+ revenue through 250+ orders (74% repeat/conversion signal, 4.09/5 rating) while cutting printing costs by 20%.",
+      "Generated Rs. 3L+ revenue through 250+ orders (74%, 4.09/5 rating) while cutting printing costs by 20%.",
     kpis: [
-      { value: "Rs. 3L+", label: "Revenue", detail: "250+ campus orders" },
-      { value: "4.09/5", label: "Customer Rating", detail: "Student-validated debut" },
-      { value: "-20%", label: "Print Costs", detail: "Vendor negotiation" },
-      { value: "30+ / 8", label: "Designs & SKUs", detail: "Full apparel catalog" },
+      { value: "Rs. 3L+", label: "Revenue" },
+      { value: "4.09/5", label: "Customer Rating" },
+      { value: "-20%", label: "Print Costs" },
+      { value: "30+ / 8", label: "Designs & SKUs" },
     ],
     stack: ["D2C Operations", "Vendor Negotiation", "Pricing", "Unit Economics"],
   },
@@ -666,7 +629,6 @@ export const VENTURES: CatalogItem[] = [
     hoverImpact: "10+ trending games product strategy",
     categories: ["Growth & P&L", "Brand & Strategy"],
     visibility: "cv",
-    gradientClass: "from-[#27272a] via-[#141416] to-[#09090b]",
     accentHex: "#EF4444",
     role: "Growth & Strategy Lead",
     problem:
@@ -676,10 +638,10 @@ export const VENTURES: CatalogItem[] = [
     outcome:
       "Delivered a 22% awareness lift, 50K web visits, and 200K Instagram views during launch week.",
     kpis: [
-      { value: "+22%", label: "Awareness Lift", detail: "Week-long launch campaign" },
-      { value: "50K", label: "Web Visits", detail: "High-intent launch traffic" },
-      { value: "200K", label: "IG Views", detail: "Organic + creator momentum" },
-      { value: "10+", label: "Games Mapped", detail: "Demand & Reddit analysis" },
+      { value: "+22%", label: "Awareness Lift" },
+      { value: "50K", label: "Web Visits" },
+      { value: "200K", label: "IG Views" },
+      { value: "10+", label: "Games Mapped" },
     ],
     stack: ["Launch Strategy", "Social Listening", "Reddit Research", "Instagram Growth"],
   },
@@ -694,18 +656,17 @@ export const VENTURES: CatalogItem[] = [
     hoverImpact: "Decoded Gen Z skincare purchase triggers",
     categories: ["Brand & Strategy"],
     visibility: "cv",
-    gradientClass: "from-[#27272a] via-[#141416] to-[#09090b]",
     accentHex: "#EC4899",
     role: "Consumer Insights Lead",
     problem:
-      "Skincare brands compete on noisy claims — winning Gen Z loyalty requires pinpointing authentic trust and purchase triggers.",
+      "Skincare brands compete on noisy claims; winning Gen Z loyalty requires pinpointing authentic trust and purchase triggers.",
     approach:
       "Designed and executed a qualitative 25-consumer research study exploring discovery journeys, ingredient literacy, price sensitivity, and content resonance.",
     outcome:
       "Translated consumer insights into clear brand positioning pillars and campaign messaging hypotheses.",
     kpis: [
-      { value: "25", label: "Gen Z Interviews", detail: "Qualitative purchase-trigger study" },
-      { value: "D2C", label: "Skincare Vertical", detail: "Messaging & positioning output" },
+      { value: "25", label: "Gen Z Interviews" },
+      { value: "D2C", label: "Skincare Vertical" },
     ],
     stack: ["Consumer Insights", "Qualitative Research", "Brand Positioning", "Messaging"],
   },
@@ -720,7 +681,6 @@ export const VENTURES: CatalogItem[] = [
     hoverImpact: "LinkedIn Sales Navigator + cold calling",
     categories: ["Growth & P&L", "Brand & Strategy"],
     visibility: "cv",
-    gradientClass: "from-[#27272a] via-[#141416] to-[#09090b]",
     accentHex: "#38BDF8",
     role: "B2B Growth Lead",
     problem:
@@ -728,10 +688,10 @@ export const VENTURES: CatalogItem[] = [
     approach:
       "Built a qualified pipeline of 1,000+ D2C prospects via LinkedIn Sales Navigator paired with targeted cold calling scripts and objection handling.",
     outcome:
-      "Converted 7% of sourced leads into paying clients — strong outbound efficiency for high-ticket agency services.",
+      "Converted 7% of sourced leads into paying clients.",
     kpis: [
-      { value: "1,000+", label: "Sourced Leads", detail: "LinkedIn Sales Navigator" },
-      { value: "7%", label: "Client Conversion", detail: "Targeted cold-call pipeline" },
+      { value: "1,000+", label: "Sourced Leads" },
+      { value: "7%", label: "Client Conversion" },
     ],
     stack: ["B2B Sales", "LinkedIn Sales Navigator", "Cold Calling", "ICP Targeting"],
   },
@@ -749,18 +709,18 @@ export const EDUCATION: CatalogItem[] = [
     hoverImpact: "Cultural Committee · Live D2C Projects",
     categories: ["Brand & Strategy"],
     visibility: "cv",
-    gradientClass: "from-[#831843] via-[#360820] to-[#080808]",
     accentHex: "#EC4899",
-    role: "MBA Candidate / Graduate",
+    role: "MBA, Marketing & Strategy",
     location: "IIFT",
-    problem: "Building formal depth in marketing, strategy, quantitative analytics, and leadership.",
+    problem:
+      "Building formal depth in marketing, strategy, quantitative analytics, and leadership.",
     approach:
-      "Specialized in Marketing & Strategy while executing live D2C brand projects, launching a Rs. 3L+ campus apparel venture, and leading the Advait cultural fest (Rs. 8L+ budget).",
+      "Specialized in Marketing & Strategy while executing live D2C brand projects, corporate case competitions, a Rs. 3L+ campus apparel venture, and the Advait cultural fest (Rs. 8L+ budget).",
     outcome:
-      "Graduated with real operator experience spanning entrepreneurship, consumer insights, B2B growth, and national case competitions.",
+      "Combined classroom frameworks with operator execution across D2C growth, entrepreneurship, and national case competitions.",
     kpis: [
-      { value: "6.73/10", label: "Grade", detail: "IIFT MBA" },
-      { value: "15+", label: "Events Led", detail: "Cultural Committee" },
+      { value: "6.73/10", label: "Grade" },
+      { value: "15+", label: "Events Led" },
     ],
     stack: ["Marketing", "Strategy", "Consumer Behavior", "Category Mgmt.", "Analytics"],
   },
@@ -775,15 +735,16 @@ export const EDUCATION: CatalogItem[] = [
     hoverImpact: "Strong foundation in business & finance",
     categories: ["Brand & Strategy"],
     visibility: "cv",
-    gradientClass: "from-[#6b1538] via-[#2b0717] to-[#080808]",
     accentHex: "#F472B6",
     role: "Undergraduate Student",
     location: "Gujarat University",
-    problem: "Developing core management, finance, marketing, and analytical fundamentals.",
+    problem:
+      "Developing core management, finance, marketing, and analytical fundamentals.",
     approach:
-      "Combined strong academics with hands-on strategy & equity research at Banesto Wealth and full-time D2C growth execution right after graduation.",
-    outcome: "Graduated with 8.16/10 distinction, stepping directly into D2C growth ownership.",
-    kpis: [{ value: "8.16/10", label: "Grade", detail: "Gujarat University BBA" }],
+      "Combined academics with strategy & equity research at Banesto Wealth and full-time D2C growth execution right after graduation.",
+    outcome:
+      "Graduated with 8.16/10 grade, stepping directly into D2C growth ownership.",
+    kpis: [{ value: "8.16/10", label: "Grade" }],
     stack: ["Business Admin", "Finance", "Marketing", "Research"],
   },
 ];
@@ -800,16 +761,17 @@ export const CREDENTIALS: CatalogItem[] = [
     hoverImpact: "Cross-team vendor & budget leadership",
     categories: ["Brand & Strategy"],
     visibility: "cv",
-    gradientClass: "from-[#361115] via-[#181818] to-[#141414]",
     accentHex: "#E50914",
     role: "Senior Executive Member",
-    problem: "Delivering high-reach campus cultural programming within tight timelines and budgets.",
+    problem:
+      "Delivering high-reach campus cultural programming within tight timelines and budgets.",
     approach:
       "Coordinated cross-team operations for IIFT's flagship Advait fest and managed end-to-end vendor planning, logistics, and budgets across 15+ campus events.",
-    outcome: "Amplified festival reach and executed 15+ seamless cultural experiences on a Rs. 8L+ budget.",
+    outcome:
+      "Amplified festival reach and executed 15+ cultural events on a Rs. 8L+ budget.",
     kpis: [
-      { value: "Rs. 8L+", label: "Fest Budget", detail: "Advait annual event" },
-      { value: "15+", label: "Events Led", detail: "Vendor & ops ownership" },
+      { value: "Rs. 8L+", label: "Fest Budget" },
+      { value: "15+", label: "Events Led" },
     ],
     stack: ["Leadership", "Budgeting", "Vendor Negotiation", "Event Ops"],
   },
@@ -824,14 +786,15 @@ export const CREDENTIALS: CatalogItem[] = [
     hoverImpact: "FMCG strategy & business case recognition",
     categories: ["Brand & Strategy", "Growth & P&L"],
     visibility: "cv",
-    gradientClass: "from-[#361115] via-[#181818] to-[#141414]",
     accentHex: "#E50914",
     role: "National Semi-Finalist",
-    problem: "Solving a live FMCG business strategy challenge against 500 premier B-school teams.",
+    problem:
+      "Solving a live FMCG business strategy challenge against 500 premier B-school teams.",
     approach:
       "Structured consumer insight, distribution, pricing, and brand-growth recommendations under competition pressure.",
-    outcome: "Finished Top 24 nationwide (top 4.8% of competing teams).",
-    kpis: [{ value: "Top 24", label: "Out of 500", detail: "Mondelez Maestros" }],
+    outcome:
+      "Finished Top 24 nationwide (top 4.8% of competing teams).",
+    kpis: [{ value: "Top 24", label: "Out of 500" }],
     stack: ["Case Strategy", "FMCG", "Storytelling"],
   },
   {
@@ -845,15 +808,17 @@ export const CREDENTIALS: CatalogItem[] = [
     hoverImpact: "Nationwide analytical & verbal benchmark",
     categories: ["Brand & Strategy"],
     visibility: "cv",
-    gradientClass: "from-[#361115] via-[#181818] to-[#141414]",
     accentHex: "#E50914",
     role: "Test Score Achievement",
-    problem: "Standing out in intensely competitive national MBA entrance exams.",
-    approach: "Disciplined quantitative, verbal, and decision-making preparation under strict time limits.",
-    outcome: "Scored 99.5+ %ile in both XAT (1.35L candidates) and SNAP (1.42L candidates).",
+    problem:
+      "Standing out in intensely competitive national MBA entrance exams.",
+    approach:
+      "Disciplined quantitative, verbal, and decision-making preparation under strict time limits.",
+    outcome:
+      "Scored 99.5+ percentile in both XAT (1.35L candidates) and SNAP (1.42L candidates).",
     kpis: [
-      { value: "99.5+", label: "XAT %ile", detail: "1.35L candidates" },
-      { value: "99.5+", label: "SNAP %ile", detail: "1.42L candidates" },
+      { value: "99.5+", label: "XAT %ile" },
+      { value: "99.5+", label: "SNAP %ile" },
     ],
     stack: ["Quantitative", "Decision Making", "Verbal Reasoning"],
   },
@@ -868,19 +833,22 @@ export const CREDENTIALS: CatalogItem[] = [
     hoverImpact: "Top 0.16% statewide academic rank",
     categories: ["Brand & Strategy"],
     visibility: "cv",
-    gradientClass: "from-[#361115] via-[#181818] to-[#141414]",
     accentHex: "#E50914",
     role: "Academic Distinction",
-    problem: "Achieving statewide excellence across 3.71L appearing students.",
-    approach: "Consistent structured execution and mastery across core board subjects.",
-    outcome: "Secured 99.84 percentile statewide, earning regional press coverage.",
-    kpis: [{ value: "99.84%", label: "Percentile", detail: "3.71L candidates" }],
+    problem:
+      "Achieving statewide excellence across 3.71L appearing students.",
+    approach:
+      "Consistent structured preparation across core board subjects.",
+    outcome:
+      "Secured 99.84 percentile statewide, earning regional press coverage.",
+    kpis: [{ value: "99.84%", label: "Percentile" }],
     stack: ["Academic Excellence", "Consistency"],
   },
 ];
 
 export const ALL_ITEMS: CatalogItem[] = [
   ...PROJECTS,
+  ...CASE_COMPS,
   ...EXPERIENCE,
   ...VENTURES,
   ...EDUCATION,

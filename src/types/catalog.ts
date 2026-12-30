@@ -11,6 +11,7 @@ export type CategoryFilter =
 export type CardKind =
   | "project"
   | "experience"
+  | "casecomp"
   | "venture"
   | "education"
   | "credential";
@@ -29,6 +30,7 @@ export interface ViewerProfile {
   sectionOrder: Array<
     | "projects"
     | "experience"
+    | "casecomps"
     | "ventures"
     | "skills"
     | "education"
@@ -73,6 +75,8 @@ export interface CatalogItem {
   hoverImpact: string;
   categories: Exclude<CategoryFilter, "All">[];
   visibility: "public" | "private" | "cv";
+  deckPdfPath?: string;
+  slideCount?: number;
   posterImage?: string;
   gradientClass?: string;
   accentHex: string;

@@ -88,11 +88,16 @@ export function ProjectPosterArt({
           alt={alt}
           fill
           sizes="(max-width: 640px) 180px, 220px"
-          className="object-cover object-top"
+          className="object-cover object-top transition-transform duration-500 ease-out group-hover/card:scale-105"
         />
+        {/* Strong bottom black shaded gradient so white poster text always pops */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#141414] via-[#141414]/45 to-transparent"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0.28) 42%, rgba(0,0,0,0.84) 76%, rgba(0,0,0,0.96) 100%)",
+          }}
         />
       </div>
     );

@@ -12,10 +12,10 @@ export const OWNER = {
   heroBackdrop: "/images/hero-backdrop.jpg",
   cvPdfPath: "/resume/Yash-Desai-CV.pdf",
   introVideoPath: "/video/intro.mp4",
-  defaultEyebrow: "INDIA · IIFT MBA · GROWTH & AI",
-  defaultTagline: "Growth Manager, P&L Strategist & AI Automation Builder",
+  defaultEyebrow: "INDIA · IIFT MBA · GROWTH & STRATEGY",
+  defaultTagline: "Growth Manager, P&L Strategist & Product Builder",
   defaultBio:
-    "Scaling 150 D2C brands and Rs. 45L/mo ad spend at ShopDeck while building internal KPI dashboards, P&L engines, and AI automation systems.",
+    "Scaling 150 D2C brands and Rs. 45L monthly ad spend at ShopDeck while building internal KPI dashboards, P&L frameworks, and workflow automations.",
 };
 
 export const VIEWER_PROFILES: ViewerProfile[] = [
@@ -28,7 +28,7 @@ export const VIEWER_PROFILES: ViewerProfile[] = [
     tileAccent: "#FF4D57",
     subtitle: "Verified KPIs, role timeline, credentials & 1-click contact",
     heroEyebrow: "INDIA · IIFT MBA · GROWTH MANAGER",
-    heroTagline: "D2C Growth Leader & P&L Owner with Builder Execution",
+    heroTagline: "D2C Growth Leader & P&L Owner with Strong Execution",
     heroBio:
       "19 months full-time and 6 months of internships across ShopDeck, Draftpunks, Amul, PrepBee, and Banesto Wealth. Currently leading 150 D2C brands, a 7-member team, and Rs. 45L monthly ad spend.",
     priorityOrder: [
@@ -59,10 +59,10 @@ export const VIEWER_PROFILES: ViewerProfile[] = [
     tileBg: "#0073E6",
     tileAccent: "#4DA3FF",
     subtitle: "0-to-1 ventures, P&L ownership, team leverage & internal tools",
-    heroEyebrow: "INDIA · 0-TO-1 OPERATOR · P&L & AI",
+    heroEyebrow: "INDIA · 0-TO-1 OPERATOR · P&L & GROWTH",
     heroTagline: "Operator Who Turns Messy Ops into Profitable Systems",
     heroBio:
-      "Turned ~40 D2C brands profitable at ShopDeck, replaced 15–20 daily spreadsheets with a floor-wide KPI engine, and shipped JobPilot SaaS, Deckly, and a Rs. 3L+ campus apparel brand.",
+      "Turned ~40 D2C brands profitable at ShopDeck, replaced 15–20 daily spreadsheets with Orbit, and launched JobPilot, Deckly, and a Rs. 3L+ campus apparel brand.",
     priorityOrder: [
       "unified-kpi-dashboard",
       "jobpilot-saas",
@@ -93,7 +93,7 @@ export const VIEWER_PROFILES: ViewerProfile[] = [
     heroEyebrow: "INDIA · PERFORMANCE MARKETING & CRO",
     heroTagline: "Sustaining 3.5–4x Weekly ROAS Across 150 D2C Brands",
     heroBio:
-      "Led Rs. 45L monthly Meta ad spend at ShopDeck, drove +48% GMV, +48% ROAS, and +57% CVR at Draftpunks, and built Creative Engine plus Orbit (ShopDeck Internal KPI & P&L Dashboard) to curb losses across 50 to 60 brands weekly.",
+      "Led Rs. 45L monthly Meta ad spend at ShopDeck, drove +48% GMV, +48% ROAS, and +57% CVR at Draftpunks, and built Creative Engine plus Orbit to curb losses across 50 to 60 brands weekly.",
     priorityOrder: [
       "creative-engine",
       "unified-kpi-dashboard",
@@ -122,11 +122,11 @@ export const VIEWER_PROFILES: ViewerProfile[] = [
     shortLabel: "Builder",
     tileBg: "#7C3AED",
     tileAccent: "#A78BFA",
-    subtitle: "Full-stack AI agents, SaaS monorepos, n8n & mobile builds",
-    heroEyebrow: "INDIA · FULL-STACK & AGENTIC SYSTEMS",
-    heroTagline: "Full-stack builder shipping SaaS, dashboards, and automation",
+    subtitle: "Dashboards, product builds & n8n/Antigravity workflows",
+    heroEyebrow: "INDIA · PRODUCT, ANALYTICS & AUTOMATION",
+    heroTagline: "Building Internal Dashboards, Products & Workflow Automations",
     heroBio:
-      "Built JobPilot (multi-tenant SaaS, Postgres RLS, Chrome extension, Electron app), Orbit (30-module KPI and P&L dashboard with Monte Carlo guardrails), Creative Engine, Deckly, GrowthX AI, and PaisaTrack for Android.",
+      "Built Orbit (floor-wide KPI and P&L dashboard replacing 15–20 daily sheets), JobPilot, Creative Engine, Deckly, GrowthX, and PaisaTrack using SQL, Metabase, Antigravity, and n8n.",
     priorityOrder: [
       "jobpilot-saas",
       "unified-kpi-dashboard",
@@ -154,7 +154,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
       "Meta Ads",
       "Google Ads",
       "D2C Growth",
-      "P&L Modeling",
+      "P&L Management",
       "Unit Economics",
       "CRO",
       "Category Management",
@@ -165,46 +165,38 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
   {
     label: "Analytics & BI",
-    items: ["Power BI", "Tableau", "MS Excel", "Shopify Analytics", "RTO Audits"],
+    items: [
+      "SQL",
+      "Metabase",
+      "Power BI",
+      "Tableau",
+      "MS Excel",
+      "RTO Audits",
+    ],
   },
   {
-    label: "Engineering & AI",
-    items: [
-      "Next.js",
-      "TypeScript",
-      "Python",
-      "FastAPI",
-      "Supabase",
-      "Postgres + pgvector",
-      "n8n",
-      "make.com",
-      "Playwright",
-      "Claude Code",
-      "Antigravity",
-      "Gen AI",
-    ],
+    label: "Automation & Tools",
+    items: ["Antigravity", "n8n", "Canva", "LinkedIn Sales Navigator"],
   },
 ];
 
 export const ALL_SKILLS: string[] = [
   "Meta Ads",
   "Google Ads",
-  "P&L Modeling",
+  "D2C Growth",
+  "P&L Management",
   "Unit Economics",
   "CRO",
+  "Category Management",
+  "Market Research",
+  "Brand Management",
+  "B2B Sales",
+  "SQL",
+  "Metabase",
   "Power BI",
   "Tableau",
   "MS Excel",
-  "Next.js",
-  "TypeScript",
-  "Python",
-  "FastAPI",
-  "Supabase",
-  "pgvector",
-  "n8n",
-  "make.com",
-  "Playwright",
-  "Claude Code",
   "Antigravity",
-  "Gen AI",
+  "n8n",
+  "Canva",
 ];

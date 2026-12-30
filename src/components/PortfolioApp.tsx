@@ -210,7 +210,7 @@ function PortfolioClient() {
         className="scroll-mt-20 px-5 py-6 sm:px-[4vw] sm:py-8"
       >
         <h2 className="mb-3.5 text-[19px] font-semibold tracking-[-0.015em] text-[#e5e5e5] sm:text-[23px]">
-          Stack
+          Skills &amp; tools
         </h2>
         <div className="flex flex-wrap gap-2">
           {ALL_SKILLS.map((skill) => (

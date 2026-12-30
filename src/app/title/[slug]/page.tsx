@@ -115,18 +115,14 @@ export default async function TitleDetailPage({ params }: PageProps) {
             </div>
           ) : (
             <div className="relative h-[240px] w-full overflow-hidden bg-[#111] sm:h-[320px]">
-              {item.kind === "project" ? (
-                <ProjectPosterArt
-                  slug={item.slug}
-                  posterImage={item.posterImage}
-                  accentHex={item.accentHex}
-                  alt={item.title}
-                  year={item.period.slice(-2)}
-                />
-              ) : (
-                <div className="h-full w-full bg-[#202022]" />
-              )}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#181818] via-[#181818]/50 to-transparent" />
+              <ProjectPosterArt
+                slug={item.slug}
+                posterImage={item.posterImage}
+                accentHex={item.accentHex}
+                alt={item.title}
+                year={item.period.slice(-2)}
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#181818] via-[#181818]/55 to-black/30" />
 
               <div className="absolute inset-x-5 bottom-6 sm:inset-x-10 sm:bottom-8">
                 <h1 className="text-[32px] font-extrabold leading-[1.1] tracking-[-0.02em] text-white sm:text-[46px]">
@@ -205,7 +201,7 @@ export default async function TitleDetailPage({ params }: PageProps) {
                   <dd className="inline text-[#e5e5e5]">{item.period}</dd>
                 </div>
                 <div>
-                  <dt className="inline text-[#777777]">Stack: </dt>
+                  <dt className="inline text-[#777777]">Tools &amp; Skills: </dt>
                   <dd className="inline text-[#e5e5e5]">
                     {item.stack.join(", ")}
                   </dd>

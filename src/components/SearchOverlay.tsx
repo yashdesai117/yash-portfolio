@@ -194,30 +194,13 @@ function SearchDialog({
                       }}
                       className="relative aspect-[2/3] w-full overflow-hidden text-left"
                     >
-                      {item.kind === "project" || item.kind === "casecomp" ? (
-                        <ProjectPosterArt
-                          slug={item.slug}
-                          posterImage={item.posterImage}
-                          accentHex={item.accentHex}
-                          alt={item.title}
-                          year={item.period.slice(-2)}
-                        />
-                      ) : (
-                        <div className="relative h-full w-full bg-[#1e1e22]">
-                          <div
-                            className="h-[4px] w-full"
-                            style={{ backgroundColor: item.accentHex }}
-                          />
-                          <div className="px-3.5 pt-3">
-                            <span
-                              className="font-display-condensed text-[72px] leading-none opacity-80"
-                              style={{ color: item.accentHex }}
-                            >
-                              {(item.organization ?? item.title).slice(0, 2).toUpperCase()}
-                            </span>
-                          </div>
-                        </div>
-                      )}
+                      <ProjectPosterArt
+                        slug={item.slug}
+                        posterImage={item.posterImage}
+                        accentHex={item.accentHex}
+                        alt={item.title}
+                        year={item.period.slice(-2)}
+                      />
                       <div className="absolute inset-x-0 bottom-0 p-3">
                         <p className="line-clamp-2 text-[14px] font-bold leading-tight text-white">
                           {item.title}

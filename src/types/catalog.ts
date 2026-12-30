@@ -3,7 +3,7 @@ export type ViewerProfileId = "recruiter" | "founder" | "growth" | "builder";
 export type CategoryFilter =
   | "All"
   | "Growth & P&L"
-  | "AI & SaaS"
+  | "Products & Tools"
   | "Dashboards"
   | "Brand & Strategy"
   | "Automation";

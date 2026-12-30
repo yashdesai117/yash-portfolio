@@ -3,7 +3,7 @@ import type { CatalogItem, CategoryFilter } from "@/types/catalog";
 export const CATEGORY_FILTERS: CategoryFilter[] = [
   "All",
   "Growth & P&L",
-  "AI & SaaS",
+  "Products & Tools",
   "Dashboards",
   "Brand & Strategy",
   "Automation",

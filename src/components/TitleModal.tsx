@@ -199,19 +199,15 @@ export function TitleModal({
               </div>
             ) : (
               <div className="relative h-[220px] w-full overflow-hidden bg-[#111] sm:h-[290px]">
-                {item.kind === "project" ? (
-                  <ProjectPosterArt
-                    slug={item.slug}
-                    posterImage={item.posterImage}
-                    accentHex={item.accentHex}
-                    alt={item.title}
-                    year={item.period.slice(-2)}
-                  />
-                ) : (
-                  <div className="h-full w-full bg-[#202022]" />
-                )}
+                <ProjectPosterArt
+                  slug={item.slug}
+                  posterImage={item.posterImage}
+                  accentHex={item.accentHex}
+                  alt={item.title}
+                  year={item.period.slice(-2)}
+                />
 
-                <div className="absolute inset-0 bg-gradient-to-t from-[#181818] via-[#181818]/45 to-black/25" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#181818] via-[#181818]/55 to-black/30" />
 
                 <button
                   type="button"
@@ -326,9 +322,9 @@ export function TitleModal({
                   <p className="text-[13px] font-medium text-[#b3b3b3]">
                     {item.period}
                     {item.visibility === "private"
-                      ? "  ·  Private repo (sanitized summary)"
+                      ? "  ·  Private project (sanitized summary)"
                       : item.visibility === "public"
-                        ? "  ·  Public repo"
+                        ? "  ·  Public project"
                         : ""}
                   </p>
                   <p>{item.problem}</p>
@@ -346,7 +342,7 @@ export function TitleModal({
                     <dd className="inline text-[#e5e5e5]">{item.period}</dd>
                   </div>
                   <div>
-                    <dt className="inline text-[#777777]">Stack: </dt>
+                    <dt className="inline text-[#777777]">Tools &amp; Skills: </dt>
                     <dd className="inline text-[#e5e5e5]">
                       {item.stack.join(", ")}
                     </dd>

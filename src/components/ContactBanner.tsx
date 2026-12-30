@@ -28,7 +28,7 @@ export function ContactBanner({ onReplayIntro }: ContactBannerProps) {
                 Get in touch
               </h2>
               <p className="mt-1 text-[15px] text-[#b3b3b3]">
-                {OWNER.phone} &middot; Open to growth, strategy, and AI product roles.
+                {OWNER.phone} &middot; Open to growth, strategy, and product roles.
               </p>
 
               <div className="mt-5 flex flex-wrap items-center gap-3">

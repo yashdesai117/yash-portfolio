@@ -93,7 +93,7 @@ export const VIEWER_PROFILES: ViewerProfile[] = [
     heroEyebrow: "INDIA · PERFORMANCE MARKETING & CRO",
     heroTagline: "Sustaining 3.5–4x Weekly ROAS Across 150 D2C Brands",
     heroBio:
-      "Led Rs. 45L monthly Meta ad spend at ShopDeck, drove +48% GMV, +48% ROAS, and +57% CVR at Draftpunks, and built Creative Engine plus the Unified KPI & P&L Dashboard to curb losses across 50 to 60 brands weekly.",
+      "Led Rs. 45L monthly Meta ad spend at ShopDeck, drove +48% GMV, +48% ROAS, and +57% CVR at Draftpunks, and built Creative Engine plus Orbit (ShopDeck Internal KPI & P&L Dashboard) to curb losses across 50 to 60 brands weekly.",
     priorityOrder: [
       "creative-engine",
       "unified-kpi-dashboard",
@@ -126,7 +126,7 @@ export const VIEWER_PROFILES: ViewerProfile[] = [
     heroEyebrow: "INDIA · FULL-STACK & AGENTIC SYSTEMS",
     heroTagline: "Full-stack builder shipping SaaS, dashboards, and automation",
     heroBio:
-      "Built JobPilot (multi-tenant SaaS, Postgres RLS, Chrome extension, Electron app), a 30-module KPI and P&L dashboard with Monte Carlo guardrails, Creative Engine, Deckly, GrowthX AI, and PaisaTrack for Android.",
+      "Built JobPilot (multi-tenant SaaS, Postgres RLS, Chrome extension, Electron app), Orbit (30-module KPI and P&L dashboard with Monte Carlo guardrails), Creative Engine, Deckly, GrowthX AI, and PaisaTrack for Android.",
     priorityOrder: [
       "jobpilot-saas",
       "unified-kpi-dashboard",

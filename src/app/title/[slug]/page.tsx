@@ -11,6 +11,7 @@ import { ALL_ITEMS, getItemBySlug, getNextItem } from "@/data/catalog";
 import { OWNER } from "@/data/profile";
 import { ProjectPosterArt } from "@/components/ProjectPosterArt";
 import { NetflixWordmark } from "@/components/NetflixWordmark";
+import { TrailerPlayer } from "@/components/TrailerPlayer";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -77,69 +78,106 @@ export default async function TitleDetailPage({ params }: PageProps) {
 
       <section className="mx-auto max-w-5xl px-5 pt-8 pb-16 sm:px-8">
         <div className="overflow-hidden rounded-[6px] bg-[#181818]">
-          <div className="relative h-[240px] w-full overflow-hidden bg-[#111] sm:h-[320px]">
-            {item.kind === "project" ? (
-              <ProjectPosterArt
-                slug={item.slug}
-                posterImage={item.posterImage}
-                accentHex={item.accentHex}
-                alt={item.title}
-                year={item.period.slice(-2)}
+          {item.trailerVideoPath ? (
+            <div>
+              <TrailerPlayer
+                src={item.trailerVideoPath}
+                poster={item.posterImage}
+                title={item.title}
               />
-            ) : (
-              <div className="h-full w-full bg-[#202022]" />
-            )}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#181818] via-[#181818]/50 to-transparent" />
+              <div className="border-b border-white/10 px-5 py-6 sm:px-10 sm:py-7">
+                <h1 className="text-[28px] font-extrabold leading-[1.12] tracking-[-0.02em] text-white sm:text-[40px]">
+                  {item.title}
+                </h1>
+                <p className="mt-1 text-[15px] text-[#b3b3b3]">{orgLine}</p>
 
-            <div className="absolute inset-x-5 bottom-6 sm:inset-x-10 sm:bottom-8">
-              <h1 className="text-[32px] font-extrabold leading-[1.1] tracking-[-0.02em] text-white sm:text-[46px]">
-                {item.title}
-              </h1>
-              <p className="mt-1 text-[15px] text-[#b3b3b3]">{orgLine}</p>
-
-              {(item.deckPdfPath || (item.links && item.links.length > 0)) && (
-                <div className="mt-5 flex flex-wrap gap-3">
-                  {item.deckPdfPath && (
-                    <a
-                      href={item.deckPdfPath}
-                      download
-                      className="nf-press inline-flex h-10 items-center gap-2 rounded-[4px] bg-white px-5 text-[14px] font-bold text-black hover:bg-white/80"
-                    >
-                      <Download className="h-4 w-4" />
-                      Download deck
-                    </a>
-                  )}
-                  {item.deckPdfPath && (
-                    <a
-                      href={item.deckPdfPath}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="nf-press inline-flex h-10 items-center gap-2 rounded-[4px] bg-[rgba(109,109,110,0.6)] px-5 text-[14px] font-semibold text-white hover:bg-[rgba(109,109,110,0.4)]"
-                    >
-                      <ExternalLink className="h-4 w-4" />
-                      Open PDF
-                    </a>
-                  )}
-                  {item.links?.map((link) => (
-                    <a
-                      key={link.href}
-                      href={link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="nf-press inline-flex h-10 items-center gap-2 rounded-[4px] bg-white px-5 text-[14px] font-bold text-black hover:bg-white/80"
-                    >
-                      {link.kind === "releases" ? (
-                        <Download className="h-4 w-4" />
-                      ) : (
-                        <ExternalLink className="h-4 w-4" />
-                      )}
-                      {link.label}
-                    </a>
-                  ))}
-                </div>
-              )}
+                {item.links && item.links.length > 0 && (
+                  <div className="mt-5 flex flex-wrap gap-3">
+                    {item.links.map((link) => (
+                      <a
+                        key={link.href}
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="nf-press inline-flex h-10 items-center gap-2 rounded-[4px] bg-white px-5 text-[14px] font-bold text-black hover:bg-white/80"
+                      >
+                        {link.kind === "releases" ? (
+                          <Download className="h-4 w-4" />
+                        ) : (
+                          <ExternalLink className="h-4 w-4" />
+                        )}
+                        {link.label}
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
             </div>
-          </div>
+          ) : (
+            <div className="relative h-[240px] w-full overflow-hidden bg-[#111] sm:h-[320px]">
+              {item.kind === "project" ? (
+                <ProjectPosterArt
+                  slug={item.slug}
+                  posterImage={item.posterImage}
+                  accentHex={item.accentHex}
+                  alt={item.title}
+                  year={item.period.slice(-2)}
+                />
+              ) : (
+                <div className="h-full w-full bg-[#202022]" />
+              )}
+              <div className="absolute inset-0 bg-gradient-to-t from-[#181818] via-[#181818]/50 to-transparent" />
+
+              <div className="absolute inset-x-5 bottom-6 sm:inset-x-10 sm:bottom-8">
+                <h1 className="text-[32px] font-extrabold leading-[1.1] tracking-[-0.02em] text-white sm:text-[46px]">
+                  {item.title}
+                </h1>
+                <p className="mt-1 text-[15px] text-[#b3b3b3]">{orgLine}</p>
+
+                {(item.deckPdfPath || (item.links && item.links.length > 0)) && (
+                  <div className="mt-5 flex flex-wrap gap-3">
+                    {item.deckPdfPath && (
+                      <a
+                        href={item.deckPdfPath}
+                        download
+                        className="nf-press inline-flex h-10 items-center gap-2 rounded-[4px] bg-white px-5 text-[14px] font-bold text-black hover:bg-white/80"
+                      >
+                        <Download className="h-4 w-4" />
+                        Download deck
+                      </a>
+                    )}
+                    {item.deckPdfPath && (
+                      <a
+                        href={item.deckPdfPath}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="nf-press inline-flex h-10 items-center gap-2 rounded-[4px] bg-[rgba(109,109,110,0.6)] px-5 text-[14px] font-semibold text-white hover:bg-[rgba(109,109,110,0.4)]"
+                      >
+                        <ExternalLink className="h-4 w-4" />
+                        Open PDF
+                      </a>
+                    )}
+                    {item.links?.map((link) => (
+                      <a
+                        key={link.href}
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="nf-press inline-flex h-10 items-center gap-2 rounded-[4px] bg-white px-5 text-[14px] font-bold text-black hover:bg-white/80"
+                      >
+                        {link.kind === "releases" ? (
+                          <Download className="h-4 w-4" />
+                        ) : (
+                          <ExternalLink className="h-4 w-4" />
+                        )}
+                        {link.label}
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
 
           <div className="space-y-8 p-5 sm:p-10">
             <div className="grid gap-6 md:grid-cols-[1.65fr_1fr] md:gap-10">

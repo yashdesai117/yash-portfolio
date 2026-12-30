@@ -5,14 +5,15 @@ export const PROJECTS: CatalogItem[] = [
     slug: "unified-kpi-dashboard",
     kind: "project",
     eyebrow: "PROJECT",
-    title: "Unified KPI & P&L Dashboard",
+    title: "Orbit - ShopDeck Internal KPI Dashboard",
     organization: "ShopDeck",
     period: "2026",
     shortSummary:
       "Floor-wide KPI, benchmarking & Full-P&L engine replacing 15–20 daily Google Sheets across 150 D2C brands.",
-    hoverImpact: "Replaced 15–20 daily Google Sheets",
+    hoverImpact: "Watch trailer · Replaced 15–20 daily sheets",
     categories: ["Dashboards", "Growth & P&L", "AI & SaaS"],
     visibility: "private",
+    trailerVideoPath: "/video/orbit-trailer.mp4",
     posterImage: "/images/posters/unified-kpi-dashboard.jpg",
     accentHex: "#10B981",
     role: "Growth Manager & Builder",
@@ -90,6 +91,13 @@ export const PROJECTS: CatalogItem[] = [
       "Empirical Bayes",
       "Apps Script",
       "Meta Ads",
+    ],
+    links: [
+      {
+        label: "Visit Orbit",
+        href: "https://orbit-shopdeck.shop/",
+        kind: "live",
+      },
     ],
   },
   {

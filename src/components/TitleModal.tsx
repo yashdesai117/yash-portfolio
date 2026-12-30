@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { getNextItem } from "@/data/catalog";
 import { ProjectPosterArt } from "@/components/ProjectPosterArt";
+import { TrailerPlayer } from "@/components/TrailerPlayer";
 import type { CatalogItem } from "@/types/catalog";
 
 interface TitleModalProps {
@@ -105,125 +106,217 @@ export function TitleModal({
             onClick={(e) => e.stopPropagation()}
             className="relative mb-10 w-full max-w-[840px] overflow-hidden rounded-[6px] bg-[#181818] shadow-[0_24px_64px_rgba(0,0,0,0.9)]"
           >
-            {/* Top visual banner */}
-            <div className="relative h-[220px] w-full overflow-hidden bg-[#111] sm:h-[290px]">
-              {item.kind === "project" ? (
-                <ProjectPosterArt
-                  slug={item.slug}
-                  posterImage={item.posterImage}
-                  accentHex={item.accentHex}
-                  alt={item.title}
-                  year={item.period.slice(-2)}
+            {/* Top visual banner (or unobstructed 16:9 trailer player when available) */}
+            {item.trailerVideoPath ? (
+              <div className="relative bg-black">
+                <TrailerPlayer
+                  src={item.trailerVideoPath}
+                  poster={item.posterImage}
+                  title={item.title}
                 />
-              ) : (
-                <div className="h-full w-full bg-[#202022]" />
-              )}
 
-              <div className="absolute inset-0 bg-gradient-to-t from-[#181818] via-[#181818]/45 to-black/25" />
-
-              <button
-                type="button"
-                onClick={onClose}
-                aria-label="Close modal"
-                className="nf-press absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-[#181818] text-white hover:bg-[#2a2a2a]"
-              >
-                <X className="h-5 w-5" />
-              </button>
-
-              <div className="absolute inset-x-5 bottom-5 sm:inset-x-9 sm:bottom-6">
-                <h2
-                  id="modal-title"
-                  className="text-[28px] font-extrabold leading-[1.1] tracking-[-0.02em] text-white sm:text-[38px]"
+                <button
+                  type="button"
+                  onClick={onClose}
+                  aria-label="Close modal"
+                  className="nf-press absolute right-4 top-4 z-30 flex h-9 w-9 items-center justify-center rounded-full bg-black/75 text-white ring-1 ring-white/25 hover:bg-black"
                 >
-                  {item.title}
-                </h2>
-                <p className="mt-1 text-[14px] text-[#b3b3b3]">{orgLine}</p>
+                  <X className="h-5 w-5" />
+                </button>
 
-                <div className="mt-4 flex flex-wrap items-center gap-2.5">
-                  {item.deckPdfPath && (
-                    <a
-                      href={item.deckPdfPath}
-                      download
-                      className="nf-press inline-flex h-10 items-center gap-2 rounded-[4px] bg-white px-5 text-[14px] font-bold text-black hover:bg-white/80"
+                <div className="border-b border-white/10 bg-[#181818] px-5 pt-5 pb-5 sm:px-9 sm:pt-6">
+                  <h2
+                    id="modal-title"
+                    className="text-[26px] font-extrabold leading-[1.12] tracking-[-0.02em] text-white sm:text-[34px]"
+                  >
+                    {item.title}
+                  </h2>
+                  <p className="mt-1 text-[14px] text-[#b3b3b3]">{orgLine}</p>
+
+                  <div className="mt-4 flex flex-wrap items-center gap-2.5">
+                    {item.links?.map((link) => (
+                      <a
+                        key={link.href}
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="nf-press inline-flex h-10 items-center gap-2 rounded-[4px] bg-white px-5 text-[14px] font-bold text-black hover:bg-white/80"
+                      >
+                        {link.kind === "releases" ? (
+                          <Download className="h-4 w-4" />
+                        ) : (
+                          <ExternalLink className="h-4 w-4" />
+                        )}
+                        {link.label}
+                      </a>
+                    ))}
+
+                    <button
+                      type="button"
+                      onClick={() => onToggleSave(item.slug)}
+                      aria-label={saved ? "Remove from list" : "Add to list"}
+                      className="nf-press flex h-10 items-center gap-2 rounded-[4px] bg-[rgba(109,109,110,0.6)] px-4 text-[14px] font-semibold text-white hover:bg-[rgba(109,109,110,0.4)]"
                     >
-                      <Download className="h-4 w-4" />
-                      Download deck
-                    </a>
-                  )}
-                  {item.deckPdfPath && (
-                    <a
-                      href={item.deckPdfPath}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="nf-press inline-flex h-10 items-center gap-2 rounded-[4px] bg-[rgba(109,109,110,0.6)] px-4 text-[14px] font-semibold text-white hover:bg-[rgba(109,109,110,0.4)]"
-                    >
-                      <ExternalLink className="h-4 w-4" />
-                      Open PDF
-                    </a>
-                  )}
-                  {item.links?.map((link) => (
-                    <a
-                      key={link.href}
-                      href={link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="nf-press inline-flex h-10 items-center gap-2 rounded-[4px] bg-white px-5 text-[14px] font-bold text-black hover:bg-white/80"
-                    >
-                      {link.kind === "releases" ? (
-                        <Download className="h-4 w-4" />
+                      {saved ? (
+                        <>
+                          <Check className="h-4 w-4" />
+                          Saved
+                        </>
                       ) : (
-                        <ExternalLink className="h-4 w-4" />
+                        <>
+                          <Plus className="h-4 w-4" />
+                          My List
+                        </>
                       )}
-                      {link.label}
-                    </a>
-                  ))}
+                    </button>
 
-                  <button
-                    type="button"
-                    onClick={() => onToggleSave(item.slug)}
-                    aria-label={saved ? "Remove from list" : "Add to list"}
-                    className="nf-press flex h-10 items-center gap-2 rounded-[4px] bg-[rgba(109,109,110,0.6)] px-4 text-[14px] font-semibold text-white hover:bg-[rgba(109,109,110,0.4)]"
-                  >
-                    {saved ? (
-                      <>
-                        <Check className="h-4 w-4" />
-                        Saved
-                      </>
-                    ) : (
-                      <>
-                        <Plus className="h-4 w-4" />
-                        My List
-                      </>
-                    )}
-                  </button>
+                    <button
+                      type="button"
+                      onClick={handleCopyShareLink}
+                      className="nf-press inline-flex h-10 items-center gap-1.5 rounded-[4px] px-3 text-[13px] font-medium text-[#d2d2d2] hover:text-white"
+                    >
+                      {copied ? (
+                        <>
+                          <Check className="h-4 w-4" />
+                          Copied
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="h-4 w-4" />
+                          Copy link
+                        </>
+                      )}
+                    </button>
 
-                  <button
-                    type="button"
-                    onClick={handleCopyShareLink}
-                    className="nf-press inline-flex h-10 items-center gap-1.5 rounded-[4px] px-3 text-[13px] font-medium text-[#d2d2d2] hover:text-white"
-                  >
-                    {copied ? (
-                      <>
-                        <Check className="h-4 w-4" />
-                        Copied
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="h-4 w-4" />
-                        Copy link
-                      </>
-                    )}
-                  </button>
-
-                  <Link
-                    href={`/title/${item.slug}`}
-                    className="text-[13px] font-medium text-[#b3b3b3] hover:text-white"
-                  >
-                    Open page
-                  </Link>
+                    <Link
+                      href={`/title/${item.slug}`}
+                      className="text-[13px] font-medium text-[#b3b3b3] hover:text-white"
+                    >
+                      Open page
+                    </Link>
+                  </div>
                 </div>
               </div>
-            </div>
+            ) : (
+              <div className="relative h-[220px] w-full overflow-hidden bg-[#111] sm:h-[290px]">
+                {item.kind === "project" ? (
+                  <ProjectPosterArt
+                    slug={item.slug}
+                    posterImage={item.posterImage}
+                    accentHex={item.accentHex}
+                    alt={item.title}
+                    year={item.period.slice(-2)}
+                  />
+                ) : (
+                  <div className="h-full w-full bg-[#202022]" />
+                )}
+
+                <div className="absolute inset-0 bg-gradient-to-t from-[#181818] via-[#181818]/45 to-black/25" />
+
+                <button
+                  type="button"
+                  onClick={onClose}
+                  aria-label="Close modal"
+                  className="nf-press absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-[#181818] text-white hover:bg-[#2a2a2a]"
+                >
+                  <X className="h-5 w-5" />
+                </button>
+
+                <div className="absolute inset-x-5 bottom-5 sm:inset-x-9 sm:bottom-6">
+                  <h2
+                    id="modal-title"
+                    className="text-[28px] font-extrabold leading-[1.1] tracking-[-0.02em] text-white sm:text-[38px]"
+                  >
+                    {item.title}
+                  </h2>
+                  <p className="mt-1 text-[14px] text-[#b3b3b3]">{orgLine}</p>
+
+                  <div className="mt-4 flex flex-wrap items-center gap-2.5">
+                    {item.deckPdfPath && (
+                      <a
+                        href={item.deckPdfPath}
+                        download
+                        className="nf-press inline-flex h-10 items-center gap-2 rounded-[4px] bg-white px-5 text-[14px] font-bold text-black hover:bg-white/80"
+                      >
+                        <Download className="h-4 w-4" />
+                        Download deck
+                      </a>
+                    )}
+                    {item.deckPdfPath && (
+                      <a
+                        href={item.deckPdfPath}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="nf-press inline-flex h-10 items-center gap-2 rounded-[4px] bg-[rgba(109,109,110,0.6)] px-4 text-[14px] font-semibold text-white hover:bg-[rgba(109,109,110,0.4)]"
+                      >
+                        <ExternalLink className="h-4 w-4" />
+                        Open PDF
+                      </a>
+                    )}
+                    {item.links?.map((link) => (
+                      <a
+                        key={link.href}
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="nf-press inline-flex h-10 items-center gap-2 rounded-[4px] bg-white px-5 text-[14px] font-bold text-black hover:bg-white/80"
+                      >
+                        {link.kind === "releases" ? (
+                          <Download className="h-4 w-4" />
+                        ) : (
+                          <ExternalLink className="h-4 w-4" />
+                        )}
+                        {link.label}
+                      </a>
+                    ))}
+
+                    <button
+                      type="button"
+                      onClick={() => onToggleSave(item.slug)}
+                      aria-label={saved ? "Remove from list" : "Add to list"}
+                      className="nf-press flex h-10 items-center gap-2 rounded-[4px] bg-[rgba(109,109,110,0.6)] px-4 text-[14px] font-semibold text-white hover:bg-[rgba(109,109,110,0.4)]"
+                    >
+                      {saved ? (
+                        <>
+                          <Check className="h-4 w-4" />
+                          Saved
+                        </>
+                      ) : (
+                        <>
+                          <Plus className="h-4 w-4" />
+                          My List
+                        </>
+                      )}
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={handleCopyShareLink}
+                      className="nf-press inline-flex h-10 items-center gap-1.5 rounded-[4px] px-3 text-[13px] font-medium text-[#d2d2d2] hover:text-white"
+                    >
+                      {copied ? (
+                        <>
+                          <Check className="h-4 w-4" />
+                          Copied
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="h-4 w-4" />
+                          Copy link
+                        </>
+                      )}
+                    </button>
+
+                    <Link
+                      href={`/title/${item.slug}`}
+                      className="text-[13px] font-medium text-[#b3b3b3] hover:text-white"
+                    >
+                      Open page
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            )}
 
             {/* Body */}
             <div className="space-y-7 px-5 py-6 sm:px-9 sm:py-7">

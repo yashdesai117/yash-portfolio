@@ -51,7 +51,7 @@ export function PosterCard({
       </button>
 
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 p-3.5">
-        <h3 className="line-clamp-2 text-[15px] font-bold leading-[1.2] text-white">
+        <h3 className="line-clamp-3 text-[15px] font-bold leading-[1.2] text-white">
           {item.title}
         </h3>
 

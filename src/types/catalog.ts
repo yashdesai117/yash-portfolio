@@ -77,6 +77,7 @@ export interface CatalogItem {
   visibility: "public" | "private" | "cv";
   deckPdfPath?: string;
   slideCount?: number;
+  trailerVideoPath?: string;
   posterImage?: string;
   gradientClass?: string;
   accentHex: string;

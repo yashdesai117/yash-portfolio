@@ -37,9 +37,7 @@ export const VIEWER_PROFILES: ViewerProfile[] = [
       "draftpunks-growth-associate",
       "creative-engine",
       "jobpilot-saas",
-      "paisatrack",
       "deckly",
-      "growthx-ai",
     ],
     sectionOrder: [
       "projects",
@@ -69,8 +67,6 @@ export const VIEWER_PROFILES: ViewerProfile[] = [
       "college-merch-business",
       "creative-engine",
       "deckly",
-      "growthx-ai",
-      "paisatrack",
     ],
     sectionOrder: [
       "projects",
@@ -97,13 +93,11 @@ export const VIEWER_PROFILES: ViewerProfile[] = [
     priorityOrder: [
       "creative-engine",
       "unified-kpi-dashboard",
-      "growthx-ai",
       "draftpunks-growth-associate",
       "level-one-gaming-apparel",
       "college-merch-business",
       "jobpilot-saas",
       "deckly",
-      "paisatrack",
     ],
     sectionOrder: [
       "experience",
@@ -126,14 +120,12 @@ export const VIEWER_PROFILES: ViewerProfile[] = [
     heroEyebrow: "INDIA · PRODUCT, ANALYTICS & AUTOMATION",
     heroTagline: "Building Internal Dashboards, Products & Workflow Automations",
     heroBio:
-      "Built Orbit (floor-wide KPI and P&L dashboard replacing 15–20 daily sheets), JobPilot, Creative Engine, Deckly, GrowthX, and PaisaTrack using SQL, Metabase, Antigravity, and n8n.",
+      "Built Orbit (floor-wide KPI and P&L dashboard replacing 15–20 daily sheets), JobPilot, Creative Engine, and Deckly using SQL, Metabase, Antigravity, and n8n.",
     priorityOrder: [
       "jobpilot-saas",
       "unified-kpi-dashboard",
       "creative-engine",
-      "paisatrack",
       "deckly",
-      "growthx-ai",
     ],
     sectionOrder: [
       "projects",

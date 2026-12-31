@@ -100,9 +100,10 @@ export const PROJECTS: CatalogItem[] = [
     period: "2026",
     shortSummary:
       "Job discovery, 1-page resume tailoring, referral outreach & guided application companion.",
-    hoverImpact: "Web + Browser + Desktop workflow",
+    hoverImpact: "Watch trailer · Web + Browser + Desktop workflow",
     categories: ["Products & Tools", "Automation"],
     visibility: "private",
+    trailerVideoPath: "/video/jobpilot-trailer.mp4",
     posterImage: "/images/posters/jobpilot-saas.jpg",
     accentHex: "#2563EB",
     role: "Creator & Product Builder",
@@ -166,9 +167,10 @@ export const PROJECTS: CatalogItem[] = [
     period: "2026",
     shortSummary:
       "Brief & concept generator turning product URLs into high-converting Meta ad angles.",
-    hoverImpact: "URL → Static & video Meta briefs",
+    hoverImpact: "Watch trailer · URL → Static & video Meta briefs",
     categories: ["Growth & P&L", "Products & Tools"],
     visibility: "public",
+    trailerVideoPath: "/video/creative-engine-trailer.mp4",
     posterImage: "/images/posters/creative-engine.jpg",
     accentHex: "#E50914",
     role: "Creator & Strategy Lead",
@@ -187,6 +189,11 @@ export const PROJECTS: CatalogItem[] = [
     stack: ["Meta Ads", "Creative Strategy", "Hook Psychology", "Antigravity", "D2C Growth"],
     links: [
       {
+        label: "Open Live App",
+        href: "https://creative-engine-mauve.vercel.app/",
+        kind: "live",
+      },
+      {
         label: "View Project",
         href: "https://github.com/yashdesai117/creative-engine",
         kind: "github",
@@ -202,7 +209,7 @@ export const PROJECTS: CatalogItem[] = [
     period: "2026",
     shortSummary:
       "Presentation creator governed by a brand design constitution & slide-intent framework.",
-    hoverImpact: "Structured executive slide system",
+    hoverImpact: "Watch trailer · Structured executive slide system",
     categories: ["Products & Tools", "Brand & Strategy"],
     visibility: "private",
     posterImage: "/images/posters/deckly.jpg",
@@ -222,78 +229,6 @@ export const PROJECTS: CatalogItem[] = [
       { value: "Boardroom", label: "Output Focus" },
     ],
     stack: ["Brand Management", "Storytelling", "Presentation Design", "Antigravity"],
-  },
-  {
-    slug: "growthx-ai",
-    kind: "project",
-    eyebrow: "PROJECT",
-    title: "GrowthX",
-    organization: "D2C Analytics Concept",
-    period: "2026",
-    shortSummary:
-      "D2C analytics hub tracking channels, SKU economics & automated weekly insights.",
-    hoverImpact: "Channel + SKU margin visibility",
-    categories: ["Growth & P&L", "Products & Tools", "Dashboards"],
-    visibility: "public",
-    posterImage: "/images/posters/growthx-ai.jpg",
-    accentHex: "#EA580C",
-    role: "Product & Growth Builder",
-    problem:
-      "Growing D2C founders struggle to connect channel spend, SKU-level margins, and clear weekly takeaways without hiring an analytics team.",
-    approach:
-      "Built a multi-view D2C analytics concept covering overview metrics, channel performance, SKU profitability, and automated weekly executive summaries using SQL and Antigravity.",
-    outcome:
-      "Clear blueprint connecting marketing spend directly to SKU-level contribution margins.",
-    kpis: [
-      { value: "SKU", label: "Margin Views" },
-      { value: "Multi", label: "Channel Tracking" },
-      { value: "Weekly", label: "Auto Insights" },
-      { value: "D2C", label: "Built For Brands" },
-    ],
-    stack: ["D2C Growth", "Unit Economics", "SQL", "Metabase", "Antigravity"],
-    links: [
-      {
-        label: "View Project",
-        href: "https://github.com/yashdesai117/Growth-X-Frontend",
-        kind: "github",
-      },
-    ],
-  },
-  {
-    slug: "paisatrack",
-    kind: "project",
-    eyebrow: "PROJECT",
-    title: "PaisaTrack",
-    organization: "Personal Finance App",
-    period: "2026",
-    shortSummary:
-      "Automated SMS expense tracker with a live home-screen widget & 30-day budget gauge.",
-    hoverImpact: "Zero-manual SMS expense tracking",
-    categories: ["Automation", "Dashboards"],
-    visibility: "public",
-    posterImage: "/images/posters/paisatrack.jpg",
-    accentHex: "#D4AF37",
-    role: "Creator & Product Builder",
-    problem:
-      "Manual expense tracking apps fail after a week because logging every UPI and card spend creates friction.",
-    approach:
-      "Designed an automatic bank and UPI SMS tracker with an always-visible home-screen widget, 30-day daily spend strip, burn-rate speedometer, card stack summary, and 1-tap category editing.",
-    outcome:
-      "Hands-free personal budget visibility built to prevent overspending without manual data entry.",
-    kpis: [
-      { value: "30-Day", label: "Spend Strip" },
-      { value: "Live", label: "Burn-Rate Gauge" },
-      { value: "Auto", label: "SMS Parsing" },
-      { value: "1-Tap", label: "Recategorize" },
-    ],
-    stack: ["Product Design", "Personal Finance", "Analytics", "Antigravity"],
-    links: [
-      {
-        label: "View Project",
-        href: "https://github.com/yashdesai117/Finances-Tracker-App",
-        kind: "github",
-      },
-    ],
   },
 ];
 

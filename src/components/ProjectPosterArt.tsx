@@ -25,18 +25,6 @@ const EDITORIAL_PALETTES: Record<
     mark: "DK",
     ink: "#f4f4f5",
   },
-  "growthx-ai": {
-    bg: "#24130f",
-    band: "#b91c1c",
-    mark: "GX",
-    ink: "#ffece9",
-  },
-  paisatrack: {
-    bg: "#1d1a14",
-    band: "#92711b",
-    mark: "PT",
-    ink: "#fbf5e4",
-  },
   "ey-techathon-kubero": {
     bg: "#26230f",
     band: "#ca8a04",
